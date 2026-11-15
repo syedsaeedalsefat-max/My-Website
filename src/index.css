@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Theme tokens: switched by <html data-theme="..."> from ThemeContext */
+/* ─── Theme tokens: switched by <html data-theme="…"> from ThemeContext ─── */
 :root,
 [data-theme='cyber'] {
   --bg: #04060b;
@@ -10,8 +10,10 @@
   --muted: #8fb3a3;
   --accent: #00ff9c;
   --accent2: #00e5ff;
-  --border: rgba(0, 255, 156, 0.28);
-  --glow: rgba(0, 255, 156, 0.45);
+  --border: rgba(0, 255, 156, 0.22);
+  --glow: rgba(0, 255, 156, 0.4);
+  --card-bg: rgba(11, 17, 26, 0.72);
+  --card-border: rgba(0, 255, 156, 0.18);
 }
 
 [data-theme='maritime'] {
@@ -22,8 +24,10 @@
   --muted: #8fb0d6;
   --accent: #2ea8ff;
   --accent2: #ffb020;
-  --border: rgba(46, 168, 255, 0.3);
-  --glow: rgba(46, 168, 255, 0.5);
+  --border: rgba(46, 168, 255, 0.22);
+  --glow: rgba(46, 168, 255, 0.45);
+  --card-bg: rgba(10, 26, 54, 0.72);
+  --card-border: rgba(46, 168, 255, 0.18);
 }
 
 @theme inline {
@@ -39,6 +43,7 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
+/* ─── Base ─── */
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
@@ -56,7 +61,7 @@ body {
   overflow-x: clip;
   width: 100%;
   max-width: 100%;
-   position: relative;
+  position: relative;
   touch-action: manipulation;
 }
 
@@ -71,125 +76,261 @@ section {
   scroll-margin-top: 5rem;
 }
 
-/* ---------- Game HUD building blocks ---------- */
-
-/* angled "racing UI" corners */
-.cut {
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-}
-
-.cut-sm {
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-}
-
-/* Continuous game badge shine sweep */
-.badge-shine {
+/* ─── Glass card ─── */
+.glass-card {
   position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-.badge-shine::after {
+.glass-card::before {
   content: '';
   position: absolute;
-  top: -50%;
-  bottom: -50%;
-  left: 0;
-  width: 28%;
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, 0.85),
-      transparent);
-  transform: translateX(-250%) skewX(-20deg);
-  animation: shine-sweep 2.8s ease-in-out infinite;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.055) 0%,
+    transparent 60%
+  );
   pointer-events: none;
 }
 
-@keyframes shine-sweep {
-  0% {
-    transform: translateX(-250%) skewX(-20deg);
-  }
-
-  45%,
-  100% {
-    transform: translateX(500%) skewX(-20deg);
-  }
+.glass-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 32px -8px var(--glow), inset 0 1px 0 rgba(255,255,255,0.08);
 }
 
-.game-title {
-  font-family: var(--font-game);
-  font-weight: 700;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  transform: skewX(-8deg);
-}
-
-.hud-panel {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg,
-      color-mix(in srgb, var(--surface) 85%, transparent),
-      color-mix(in srgb, var(--surface) 70%, transparent));
-  backdrop-filter: blur(6px);
-  border-left: 3px solid var(--accent);
-}
-
-/* Smartphone GPU optimization: avoid per-card backdrop-filter repaint lag while scrolling over video */
-html[data-device='mobile'] .hud-panel {
-  background: linear-gradient(135deg,
-      color-mix(in srgb, var(--surface) 94%, black),
-      color-mix(in srgb, var(--surface) 88%, transparent));
+/* Mobile: no backdrop-filter repaint lag over video */
+html[data-device='mobile'] .glass-card {
+  background: color-mix(in srgb, var(--surface) 94%, black);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-.hud-panel::after {
+/* ─── Accent line underline for headings ─── */
+.section-title-line {
+  display: block;
+  height: 3px;
+  width: 48px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+/* ─── Gradient text ─── */
+.grad-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ─── Skill tag pill ─── */
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.skill-tag:hover {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ─── Mode pill toggle ─── */
+.mode-pill {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  padding: 4px;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.mode-pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  transition: color 0.25s;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.mode-pill-btn.active {
+  color: var(--bg);
+}
+
+/* ─── Animated gradient border ring ─── */
+.glow-ring {
+  box-shadow: 0 0 0 1px var(--card-border), 0 0 24px -4px var(--glow);
+}
+
+/* ─── Animated gradient border (pseudo) ─── */
+@keyframes spin-border {
+  to { transform: rotate(360deg); }
+}
+
+.spin-glow {
+  position: relative;
+}
+.spin-glow::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 40%, var(--glow) 50%, transparent 60%);
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent));
   opacity: 0;
-  transform: translateX(-100%);
-  transition: transform 0.7s ease, opacity 0.3s;
-  pointer-events: none;
+  z-index: -1;
+  animation: spin-border 3s linear infinite;
+  transition: opacity 0.3s;
+}
+.spin-glow:hover::after {
+  opacity: 0.6;
 }
 
-.hud-panel:hover::after,
-.hud-panel:active::after {
+/* ─── Progress bar shimmer ─── */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+
+.progress-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent2) 50%,
+    var(--accent) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* ─── Floating particle dot ─── */
+@keyframes float-dot {
+  0%,100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ─── Scroll-reveal helper (Framer Motion handles this via variants) ─── */
+
+/* ─── Keep old gallery dots working ─── */
+.gallery-dot-active {
+  width: 32px;
+  background: var(--accent);
+  border-radius: 999px;
+}
+.gallery-dot {
+  width: 10px;
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
+  border-radius: 999px;
+}
+
+/* ─── Smooth image fade-in ─── */
+img {
+  image-rendering: auto;
+}
+
+/* ─── Utility: no-scrollbar ─── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Nav link hover ─── */
+.nav-link {
+  position: relative;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link:hover::after { width: 100%; }
+
+/* ─── Timeline line ─── */
+.timeline-line {
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
   opacity: 0.35;
-  transform: translateX(100%);
 }
 
-/* moving speed lines background */
-.speed-lines {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(100deg,
-      transparent 0 60px,
-      color-mix(in srgb, var(--accent) 14%, transparent) 60px 62px,
-      transparent 62px 140px);
-  animation: lines 3s linear infinite;
-  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+/* ─── Contact card hover lift ─── */
+.contact-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 40px -12px var(--glow);
+}
+.contact-card {
+  transition: transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
 }
 
-@keyframes lines {
-  to {
-    background-position: -280px 0;
-  }
+/* ─── Keep MusicPlayer button readable ─── */
+.music-btn {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px -6px var(--glow);
+  transition: background 0.25s, box-shadow 0.25s, transform 0.15s;
+  cursor: pointer;
 }
-
-.grid-floor {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 45%;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 50px 50px;
-  transform: perspective(300px) rotateX(60deg);
-  transform-origin: bottom;
-  mask-image: linear-gradient(to top, black, transparent);
+.music-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 6px 28px -6px var(--glow);
 }
+.music-btn:active { transform: scale(0.95); }

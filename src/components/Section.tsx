@@ -2,18 +2,23 @@ import { motion, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export const slideIn: Variants = {
-  hidden: { opacity: 0, x: -32 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.42, ease: 'easeOut' } },
+  hidden: { opacity: 0, x: -28 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.46, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09 } },
+  show: { transition: { staggerChildren: 0.1 } },
+}
+
+export const scaleIn: Variants = {
+  hidden: { opacity: 0, scale: 0.88 },
+  show: { opacity: 1, scale: 1, transition: { duration: 0.44, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export default function Section({
@@ -28,20 +33,24 @@ export default function Section({
   children: ReactNode
 }) {
   return (
-    <section id={id} className="relative mx-auto max-w-6xl overflow-x-clip px-4 py-12 sm:px-5 sm:py-20">
+    <section id={id} className="relative mx-auto max-w-6xl overflow-x-clip px-4 py-14 sm:px-6 sm:py-24">
       <motion.div
         variants={stagger}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.12 }}
+        viewport={{ once: true, amount: 0.1 }}
       >
-        <motion.div variants={slideIn} className="mb-7 flex items-end gap-3 sm:mb-10 sm:gap-4">
-          <span className="game-title text-4xl text-accent/30 sm:text-7xl">{index}</span>
-          <div>
-            <h2 className="game-title text-2xl text-fg sm:text-5xl">{title}</h2>
-            <div className="mt-1.5 h-1 w-20 -skew-x-[30deg] bg-gradient-to-r from-accent to-accent2 sm:mt-2 sm:w-24" />
-          </div>
+        {/* Section header */}
+        <motion.div variants={fadeUp} className="mb-10 sm:mb-14">
+          <span className="text-xs font-semibold tracking-[0.18em] uppercase text-accent/70">
+            {index}
+          </span>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-fg sm:text-5xl">
+            {title}
+          </h2>
+          <span className="section-title-line" />
         </motion.div>
+
         {children}
       </motion.div>
     </section>

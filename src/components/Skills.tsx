@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion'
-import Section, { slideIn } from './Section'
+import Section, { slideIn, stagger } from './Section'
 import { skills } from '../data/portfolioData'
 
 const groups = [
-  { key: 'maritime', label: 'Maritime Skills' },
-  { key: 'cyber', label: 'Cyber & Tech Skills' },
-  { key: 'soft', label: 'Soft Skills' },
+  { key: 'maritime', label: 'Maritime', emoji: '⚓' },
+  { key: 'cyber',    label: 'Cyber & Tech', emoji: '🛡️' },
+  { key: 'soft',     label: 'Soft Skills', emoji: '✦' },
 ] as const
 
 export default function Skills() {
@@ -14,16 +14,19 @@ export default function Skills() {
 
   return (
     <Section id="skills" title="Skills" index="02">
-      <div className="grid gap-6 md:grid-cols-3">
+      <motion.div variants={stagger} className="grid gap-6 md:grid-cols-3">
         {visible.map((g) => (
-          <motion.div key={g.key} variants={slideIn} className="hud-panel cut p-6">
-            <h3 className="game-title mb-4 text-xl text-accent">{g.label}</h3>
+          <motion.div key={g.key} variants={slideIn} className="glass-card p-6">
+            <div className="mb-4 flex items-center gap-2.5">
+              <span className="text-lg">{g.emoji}</span>
+              <h3 className="font-bold text-fg tracking-tight">{g.label}</h3>
+            </div>
             <div className="flex flex-wrap gap-2">
               {skills[g.key].map((s) => (
                 <motion.span
                   key={s}
-                  whileHover={{ scale: 1.1 }}
-                  className="cut-sm game-title bg-accent/15 px-3 py-1 text-sm text-fg"
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  className="skill-tag"
                 >
                   {s}
                 </motion.span>
@@ -31,7 +34,7 @@ export default function Skills() {
             </div>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </Section>
   )
 }

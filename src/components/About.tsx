@@ -10,55 +10,64 @@ export default function About() {
   const logo = profile.logos[theme]
 
   return (
-    <Section id="about" title="Profile" index="01">
-      <div className="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-start">
+    <Section id="about" title="About Me" index="01">
+      <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-start">
+
+        {/* Bio block */}
         <div>
           <AnimatePresence mode="wait">
             <motion.p
               key={theme}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 30 }}
-              transition={{ duration: 0.3 }}
-              className="text-lg leading-relaxed text-muted"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35 }}
+              className="text-base leading-[1.85] text-muted sm:text-lg"
             >
               {profile.bios[theme]}
             </motion.p>
           </AnimatePresence>
 
-          <motion.div variants={fadeUp} className="mt-6 inline-flex items-center">
+          {/* Logo */}
+          <motion.div variants={fadeUp} className="mt-7">
             <AnimatePresence mode="wait">
               <motion.img
                 key={theme}
                 src={logo.src}
                 alt={logo.alt}
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, scale: 0.85 }}
+                transition={{ duration: 0.28 }}
                 className="h-14 w-auto object-contain"
               />
             </AnimatePresence>
           </motion.div>
         </div>
 
+        {/* Education cards */}
         <div className="space-y-3">
           <AnimatePresence mode="wait">
-            {profileEducation[theme].map((c) => (
+            {profileEducation[theme].map((c, i) => (
               <motion.div
                 key={theme + c.degree}
                 variants={slideIn}
-                initial={{ opacity: 0, x: -40 }}
+                initial={{ opacity: 0, x: -32 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 40 }}
-                whileHover={{ x: 10 }}
-                className="hud-panel cut flex items-start gap-3 p-5"
+                exit={{ opacity: 0, x: 32 }}
+                transition={{ delay: i * 0.08, duration: 0.38 }}
+                whileHover={{ x: 6 }}
+                className="glass-card flex items-start gap-4 p-5"
               >
-                <Icon className="mt-1 shrink-0 text-accent" size={22} />
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                  <Icon size={18} />
+                </span>
                 <div>
-                  <h3 className="game-title text-lg text-fg">{c.degree}</h3>
-                  <p className="text-sm text-muted">{c.institution}</p>
-                  <p className="game-title mt-1 text-accent2">{c.years}</p>
+                  <h3 className="font-semibold text-fg leading-snug">{c.degree}</h3>
+                  <p className="mt-0.5 text-sm text-muted">{c.institution}</p>
+                  <p className="mt-1.5 text-xs font-semibold tracking-wider text-accent uppercase">
+                    {c.years}
+                  </p>
                 </div>
               </motion.div>
             ))}

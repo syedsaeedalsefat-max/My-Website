@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Medal } from 'lucide-react'
+import { Award } from 'lucide-react'
 import Section, { slideIn } from './Section'
 import { achievements } from '../data/portfolioData'
 
@@ -13,21 +13,25 @@ export default function Achievements() {
           <motion.div
             key={a.title + a.year}
             variants={slideIn}
-            whileHover={{ y: -6, scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className="hud-panel cut flex items-center gap-5 p-6"
+            whileHover={{ y: -5, scale: 1.015 }}
+            whileTap={{ scale: 0.98 }}
+            className="glass-card flex items-center gap-5 p-6"
           >
+            {/* Medal icon */}
             <motion.div
-              animate={{ rotate: [-6, 6, -6] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-yellow-200/80 bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 text-amber-950 shadow-[0_0_20px_rgba(251,191,36,0.45)]"
+              animate={{ rotate: [-5, 5, -5] }}
+              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-yellow-300 via-amber-400 to-yellow-600 text-amber-950 shadow-[0_0_24px_rgba(251,191,36,0.4)]"
             >
-              <Medal size={32} strokeWidth={2.2} />
+              <Award size={30} strokeWidth={2} />
             </motion.div>
+
             <div>
-              <div className="game-title text-sm text-accent2">{a.year}</div>
-              <h3 className="game-title text-2xl text-fg">{a.title}</h3>
-              <p className="text-sm text-muted">{a.description}</p>
+              <span className="text-xs font-bold tracking-widest uppercase text-accent2">
+                {a.year}
+              </span>
+              <h3 className="mt-1 text-xl font-bold text-fg leading-tight">{a.title}</h3>
+              <p className="mt-1 text-sm text-muted leading-relaxed">{a.description}</p>
             </div>
           </motion.div>
         ))}

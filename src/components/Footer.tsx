@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Mail, Linkedin, Github, MessageCircle } from 'lucide-react'
+import { Mail, Linkedin, Github, MessageCircle, ArrowUpRight } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
 import Section, { slideIn } from './Section'
 import { profile } from '../data/portfolioData'
@@ -16,70 +16,95 @@ export default function Footer() {
 
   return (
     <>
-      <Section id="contact" title="Contact" index="06">
-        <div className="grid gap-5 md:grid-cols-2">
-          {/* Email + QR Code */}
+      <Section id="contact" title="Get in Touch" index="06">
+        <div className="grid gap-6 md:grid-cols-2">
+          {/* Email + QR Card */}
           <motion.a
             variants={slideIn}
             href={emailUrl}
-            whileHover={{ y: -6, scale: 1.02 }}
-            whileTap={{ scale: 0.96, filter: 'brightness(1.4)' }}
-            className="hud-panel cut flex flex-col items-start justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-5"
+            whileHover={{ y: -5, scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            className="glass-card contact-card flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-7"
           >
-            <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
-              <Mail className="shrink-0 text-accent" size={26} />
+            <div className="flex min-w-0 items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
+                <Mail size={22} />
+              </span>
               <div className="min-w-0">
-                <div className="game-title text-xs text-accent2">Scan or click to email</div>
-                <div className="game-title break-all text-base text-fg sm:text-xl">
+                <span className="text-xs font-semibold uppercase tracking-wider text-accent2">
+                  Email
+                </span>
+                <div className="mt-1 break-all text-base font-bold text-fg sm:text-lg">
                   {profile.email}
                 </div>
+                <p className="mt-1 flex items-center gap-1 text-xs text-muted">
+                  Click or scan to write <ArrowUpRight size={13} />
+                </p>
               </div>
             </div>
-            <div className="cut-sm self-end bg-white p-1.5 shadow-md sm:self-auto sm:p-2">
-              <QRCodeSVG value={emailUrl} size={68} level="M" />
+            <div className="self-end rounded-xl bg-white p-2.5 shadow-md sm:self-auto">
+              <QRCodeSVG value={emailUrl} size={72} level="M" />
             </div>
           </motion.a>
 
-          {/* WhatsApp + QR Code */}
+          {/* WhatsApp + QR Card */}
           <motion.a
             variants={slideIn}
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ y: -6, scale: 1.02 }}
-            whileTap={{ scale: 0.96, filter: 'brightness(1.4)' }}
-            className="hud-panel cut flex flex-col items-start justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-5"
+            whileHover={{ y: -5, scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            className="glass-card contact-card flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-7"
           >
-            <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
-              <MessageCircle className="shrink-0 text-accent" size={26} />
+            <div className="flex min-w-0 items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
+                <MessageCircle size={22} />
+              </span>
               <div className="min-w-0">
-                <div className="game-title text-xs text-accent2">Scan or click to message</div>
-                <div className="game-title text-base text-fg sm:text-2xl">
-                  WhatsApp {profile.whatsapp}
+                <span className="text-xs font-semibold uppercase tracking-wider text-accent2">
+                  WhatsApp
+                </span>
+                <div className="mt-1 text-base font-bold text-fg sm:text-xl">
+                  {profile.whatsapp}
                 </div>
+                <p className="mt-1 flex items-center gap-1 text-xs text-muted">
+                  Direct instant chat <ArrowUpRight size={13} />
+                </p>
               </div>
             </div>
-            <div className="cut-sm self-end bg-white p-1.5 shadow-md sm:self-auto sm:p-2">
-              <QRCodeSVG value={whatsappUrl} size={68} level="M" />
+            <div className="self-end rounded-xl bg-white p-2.5 shadow-md sm:self-auto">
+              <QRCodeSVG value={whatsappUrl} size={72} level="M" />
             </div>
           </motion.a>
-
-          {socials.map(({ href, icon: Icon, label }) => (
-            <motion.a
-              key={label}
-              variants={slideIn}
-              href={href}
-              aria-label={label}
-              whileHover={{ y: -4 }}
-              className="hud-panel cut p-4 text-accent"
-            >
-              <Icon size={24} />
-            </motion.a>
-          ))}
         </div>
+
+        {/* Social Links Row */}
+        {socials.length > 0 && (
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            {socials.map(({ href, icon: Icon, label }) => (
+              <motion.a
+                key={label}
+                variants={slideIn}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                whileHover={{ y: -3, scale: 1.03 }}
+                whileTap={{ scale: 0.96 }}
+                className="glass-card flex items-center gap-3 px-5 py-3 text-sm font-semibold text-fg hover:text-accent transition"
+              >
+                <Icon size={18} className="text-accent" />
+                <span>{label}</span>
+                <ArrowUpRight size={14} className="text-muted" />
+              </motion.a>
+            ))}
+          </div>
+        )}
       </Section>
-      <footer className="border-t border-line px-5 py-6 text-center text-sm text-muted">
-        © {new Date().getFullYear()} {profile.name}
+
+      <footer className="border-t border-line/60 px-5 py-8 text-center text-xs text-muted">
+        <p>© {new Date().getFullYear()} {profile.name} · All rights reserved.</p>
       </footer>
     </>
   )

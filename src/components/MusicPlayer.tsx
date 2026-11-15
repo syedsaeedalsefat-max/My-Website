@@ -142,10 +142,10 @@ export default function MusicPlayer() {
         whileTap={{ scale: 0.95 }}
         aria-label={muted ? 'Unmute background music' : 'Mute background music'}
         title={muted ? 'Unmute music' : 'Mute music'}
-        className="cut-sm fixed bottom-4 right-4 z-[60] flex items-center gap-2 border border-line bg-surface/90 px-3.5 py-2 text-accent shadow-lg backdrop-blur-md transition hover:bg-accent hover:text-bg"
+        className="music-btn"
       >
-        {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-        <span className="game-title text-xs">Mute</span>
+        {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        <span>{muted ? 'Sound Off' : 'Sound On'}</span>
       </motion.button>
     </>
   )
