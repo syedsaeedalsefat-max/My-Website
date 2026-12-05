@@ -114,8 +114,8 @@ export default function HomePage() {
           <span className="mt-0.5 block font-semibold text-paper/90">Al Sefat</span>
         </motion.h1>
 
-        {/* Role Attribution + Dual Institutional Logo Plates */}
-        <motion.div variants={slowFade} className="mt-5 space-y-3.5 border-l-2 border-brass/80 pl-4">
+        {/* Role Attribution + Active Mode Crest Logo (MISC in Navy / AWS in Cyber) */}
+        <motion.div variants={slowFade} className="mt-5 space-y-3 border-l-2 border-brass/80 pl-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="font-display text-base font-semibold tracking-tight text-brass sm:text-lg">
               {profile.taglines[theme]}
@@ -128,31 +128,14 @@ export default function HomePage() {
             </span>
           </div>
 
-          {/* Both MISC and AWS logos visibly displayed & clickable to toggle mode */}
-          <div className="flex flex-wrap items-center gap-3">
-            {(['maritime', 'cyber'] as const).map((modeKey) => {
-              const isSelected = theme === modeKey
-              return (
-                <button
-                  key={modeKey}
-                  type="button"
-                  onClick={() => setTheme(modeKey)}
-                  aria-pressed={isSelected}
-                  title={`Switch to ${identities[modeKey].label} (${profile.logos[modeKey].alt})`}
-                  className={`inline-flex cursor-pointer items-center bg-[#F4F4F0] px-3 py-1.5 transition-all duration-200 ${
-                    isSelected
-                      ? 'border-2 border-brass opacity-100'
-                      : 'border border-paper/30 opacity-75 hover:border-brass/70 hover:opacity-100'
-                  }`}
-                >
-                  <img
-                    src={profile.logos[modeKey].src}
-                    alt={profile.logos[modeKey].alt}
-                    className="h-8 w-auto object-contain sm:h-9"
-                  />
-                </button>
-              )
-            })}
+          <div>
+            <span className="inline-flex items-center border border-brass/60 bg-[#F4F4F0] px-3.5 py-2">
+              <img
+                src={profile.logos[theme].src}
+                alt={profile.logos[theme].alt}
+                className="h-9 w-auto shrink-0 object-contain sm:h-10"
+              />
+            </span>
           </div>
         </motion.div>
 
