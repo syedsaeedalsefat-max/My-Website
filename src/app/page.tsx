@@ -129,13 +129,21 @@ export default function HomePage() {
           </div>
 
           <div>
-            <img
-              src={profile.logos[theme].src}
-              alt={profile.logos[theme].alt}
-              className={`h-10 w-auto shrink-0 object-contain sm:h-12 ${
-                theme === 'maritime' ? 'brightness-125' : ''
-              }`}
-            />
+            {theme === 'maritime' ? (
+              <span className="inline-flex items-center border-2 border-brass bg-white px-3.5 py-2">
+                <img
+                  src={profile.logos[theme].src}
+                  alt={profile.logos[theme].alt}
+                  className="h-9 w-auto shrink-0 object-contain sm:h-10"
+                />
+              </span>
+            ) : (
+              <img
+                src={profile.logos[theme].src}
+                alt={profile.logos[theme].alt}
+                className="h-10 w-auto shrink-0 object-contain sm:h-12"
+              />
+            )}
           </div>
         </motion.div>
 
