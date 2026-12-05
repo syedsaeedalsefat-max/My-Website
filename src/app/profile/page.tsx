@@ -112,8 +112,8 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
             {/* Editorial Narrative Column */}
             <div className="md:col-span-8">
-              {/* Paragraph 1 with Serif Drop-Cap */}
-              <p className="text-base leading-[1.85] text-paper/90 sm:text-[1.0625rem] first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:font-serif first-letter:text-6xl first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-brass">
+              {/* Paragraph 1 with tightly aligned Brass Drop-Cap */}
+              <p className="text-base leading-[1.85] text-paper/90 sm:text-[1.0625rem] first-letter:float-left first-letter:mr-1 first-letter:mt-0.5 first-letter:font-display first-letter:text-[3.15rem] first-letter:font-semibold first-letter:leading-[0.85] first-letter:text-brass">
                 {profile.bios[theme]}
               </p>
 
