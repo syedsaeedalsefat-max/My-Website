@@ -158,7 +158,7 @@ export const achievements: AchievementItem[] = [
   {
     title: 'Band Commander',
     description: 'Led the school band as Band Commander at Nirjhor Cantonment Public School & College.',
-    year: '2022',
+    year: '2018',
     category: 'Cadet Leadership',
     images: [
       {
