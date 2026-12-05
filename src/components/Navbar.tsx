@@ -45,12 +45,9 @@ export default function Navbar() {
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="group inline-flex flex-col leading-none focus-visible:outline-brass"
+            className="group inline-flex items-center focus-visible:outline-brass"
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
-              Folio // {theme === 'maritime' ? 'Sea' : 'Sec'}
-            </span>
-            <span className="mt-1 font-serif text-lg font-semibold tracking-wide text-paper transition-colors group-hover:text-brass sm:text-xl">
+            <span className="font-serif text-lg font-semibold tracking-wide text-paper transition-colors group-hover:text-brass sm:text-xl">
               SS. SEFAT
             </span>
           </Link>
@@ -67,27 +64,14 @@ export default function Navbar() {
                     to={item.path}
                     end={item.path === '/'}
                     className={({ isActive }) =>
-                      `group inline-flex items-baseline gap-1.5 border-b pb-1 text-xs uppercase tracking-[0.16em] transition-colors duration-200 ${
+                      `inline-block border-b pb-1 text-xs uppercase tracking-[0.16em] transition-colors duration-200 ${
                         isActive
                           ? 'border-brass font-semibold text-brass'
                           : 'border-transparent font-medium text-paper/65 hover:border-paper/30 hover:text-paper'
                       }`
                     }
                   >
-                    {({ isActive }) => (
-                      <>
-                        <span
-                          className={`font-mono text-[10px] tabular-nums ${
-                            isActive
-                              ? 'text-brass'
-                              : 'text-paper/35 transition-colors group-hover:text-paper/65'
-                          }`}
-                        >
-                          {item.index}
-                        </span>
-                        <span>{item.label}</span>
-                      </>
-                    )}
+                    {item.label}
                   </NavLink>
                 </li>
               ))}
@@ -167,12 +151,7 @@ export default function Navbar() {
                     }`
                   }
                 >
-                  <span className="flex items-center gap-3">
-                    <span className="font-mono text-xs tabular-nums text-brass/80">
-                      {item.index}
-                    </span>
-                    <span className="font-serif text-base tracking-wide">{item.label}</span>
-                  </span>
+                  <span className="font-serif text-base tracking-wide">{item.label}</span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">
                     {item.path === '/' ? 'Home' : item.path.replace('/', '')}
                   </span>

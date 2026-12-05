@@ -1,7 +1,5 @@
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import { achievements, stats } from '../../data/portfolioData'
+import { achievements } from '../../data/portfolioData'
 import { useDevice } from '../../utils/useDevice'
 
 export default function AchievementsPage() {
@@ -24,8 +22,7 @@ export default function AchievementsPage() {
             Achievements
           </h1>
           <p className="max-w-sm text-sm leading-relaxed text-paper/60">
-            Recognised athletic discipline and academic benchmarks documented across
-            national competition and formal studies.
+            Recognised national athletic distinction and milestone honours.
           </p>
         </div>
       </header>
@@ -80,41 +77,6 @@ export default function AchievementsPage() {
           No recorded milestones at this time.
         </div>
       )}
-
-      {/* Stark Brutalist Standing Benchmarks Table */}
-      <div className="pt-4">
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.22em] text-brass">
-            Key Standing Records
-          </h2>
-          <Link
-            to="/academics"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-paper/65 transition-colors hover:text-brass"
-          >
-            <span>Full Academic Ledger</span>
-            <ArrowRight size={12} className="text-brass" />
-          </Link>
-        </div>
-
-        <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className="grid grid-cols-12 items-baseline gap-4 py-5"
-            >
-              <span className="col-span-2 font-mono text-[11px] tabular-nums text-paper/40">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="col-span-6 font-serif text-xl font-medium text-paper sm:text-2xl">
-                {stat.label}
-              </span>
-              <span className="col-span-4 text-right font-mono text-lg font-medium tabular-nums text-brass sm:text-xl">
-                {stat.value}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
     </motion.section>
   )
 }
