@@ -1,64 +1,78 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
-import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Expand } from 'lucide-react'
 import { gallery as allPhotos } from '../../data/portfolioData'
 import { useTheme } from '../../context/ThemeContext'
 import { useDevice } from '../../utils/useDevice'
 
-/** Maps gallery item indices to broken, asymmetrical full-bleed and offset grid slots. */
-function getMasonrySlot(index: number, total: number): {
+/** Preserves each photograph's exact native aspect ratio so no subjects or text clip. */
+const ASPECT_BY_SRC: Record<string, string> = {
+  '/images/gallery/polaris-visit.jpg': 'aspect-square',
+  '/images/gallery/firefighting.jpg': 'aspect-video',
+  '/images/gallery/semester-end.jpg': 'aspect-video',
+  '/images/gallery/hsc-farewell.jpg': 'aspect-[4/3]',
+  '/images/gallery/band-commander.jpg': 'aspect-video',
+}
+
+/** Curated broken, asymmetrical editorial grid slots matching each mode cleanly. */
+function getMasonrySlot(
+  src: string,
+  index: number,
+  total: number,
+): {
   colClass: string
   aspectClass: string
   plateLabel: string
 } {
+  const aspectClass = ASPECT_BY_SRC[src] ?? 'aspect-[4/3]'
+
   if (total <= 2) {
-    // Cyber mode shows 2 non-maritime plates in staggered asymmetrical alignment
+    // Cyber mode: balanced asymmetric two-plate spread
     return index === 0
       ? {
-          colClass: 'md:col-span-8 md:col-start-1',
-          aspectClass: 'aspect-[4/3]',
-          plateLabel: 'Offset Wide',
+          colClass: 'md:col-span-7',
+          aspectClass,
+          plateLabel: 'Campus Lead',
         }
       : {
-          colClass: 'md:col-span-7 md:col-start-6 md:mt-10',
-          aspectClass: 'aspect-[16/9]',
-          plateLabel: 'Offset Right',
+          colClass: 'md:col-span-5 md:mt-14',
+          aspectClass,
+          plateLabel: 'Formation Offset',
         }
   }
 
-  const pattern = index % 5
-  switch (pattern) {
+  switch (index % 5) {
     case 0:
       return {
-        colClass: 'md:col-span-7 md:col-start-1',
-        aspectClass: 'aspect-[4/4]',
-        plateLabel: 'Editorial Lead',
+        colClass: 'md:col-span-6',
+        aspectClass,
+        plateLabel: 'Vessel Lead',
       }
     case 1:
       return {
-        colClass: 'md:col-span-5 md:col-start-8 md:mt-24',
-        aspectClass: 'aspect-[16/10]',
-        plateLabel: 'Offset Margin',
+        colClass: 'md:col-span-6 md:mt-14',
+        aspectClass,
+        plateLabel: 'Training Offset',
       }
     case 2:
       return {
-        // Full-bleed panoramic break across the content grid
-        colClass: 'md:col-span-12 md:my-4 md:-mx-6 lg:-mx-10',
-        aspectClass: 'aspect-[16/9] md:aspect-[21/10]',
-        plateLabel: 'Full Bleed',
+        // Full-bleed panoramic anchor spanning all 12 editorial columns cleanly
+        colClass: 'md:col-span-12',
+        aspectClass,
+        plateLabel: 'Full-Span Feature',
       }
     case 3:
       return {
-        colClass: 'md:col-span-6 md:col-start-2',
-        aspectClass: 'aspect-[4/3]',
-        plateLabel: 'Indent Left',
+        colClass: 'md:col-span-7',
+        aspectClass,
+        plateLabel: 'Cohort Archive',
       }
     default:
       return {
-        colClass: 'md:col-span-5 md:col-start-8 md:mt-14',
-        aspectClass: 'aspect-[16/9]',
-        plateLabel: 'Staggered End',
+        colClass: 'md:col-span-5 md:mt-12',
+        aspectClass,
+        plateLabel: 'Closing Plate',
       }
   }
 }
@@ -113,67 +127,71 @@ export default function GalleryPage() {
           <h1 className="font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-6xl">
             Gallery
           </h1>
-          <p className="max-w-sm text-sm leading-relaxed text-paper/60">
+          <p className="max-w-sm text-sm leading-relaxed text-paper/65">
             {theme === 'maritime'
-              ? 'Selected field dispatches, academy seamanship training, and institutional plates.'
-              : 'Selected collegiate and leadership records curated for Cyber Security view.'}
+              ? 'Field dispatches, onboard familiarisation, and academy cohort plates.'
+              : 'Collegiate and parade leadership records curated for Cyber Security view.'}
           </p>
         </div>
       </header>
 
-      {/* Broken Asymmetrical Masonry Grid */}
+      {/* Curated Broken Asymmetrical Grid */}
       {photos.length > 0 ? (
-        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-y-14">
+        <div className="grid grid-cols-1 items-start gap-x-8 gap-y-12 md:grid-cols-12">
           {photos.map((photo, idx) => {
-            const slot = getMasonrySlot(idx, photos.length)
+            const slot = getMasonrySlot(photo.src, idx, photos.length)
             return (
               <figure key={photo.src} className={`group relative ${slot.colClass}`}>
                 <button
                   type="button"
                   onClick={() => setActiveIdx(idx)}
                   aria-label={`Inspect ${photo.title}`}
-                  className={`relative block w-full cursor-pointer overflow-hidden border border-[var(--border)] bg-[#060F1D] text-left transition-colors duration-300 group-hover:border-brass/65 ${slot.aspectClass}`}
+                  className={`relative block w-full cursor-pointer overflow-hidden border border-[var(--border)] bg-[#060F1D] text-left transition-colors duration-300 group-hover:border-brass/70 ${slot.aspectClass}`}
                 >
                   <img
                     src={photo.src}
                     alt={photo.title}
                     loading="lazy"
-                    className="h-full w-full object-cover contrast-[1.05] saturate-[0.88] transition-all duration-500 ease-out group-hover:scale-[1.025] group-hover:brightness-[0.38]"
+                    className="h-full w-full object-cover object-center transition-all duration-500 ease-out group-hover:scale-[1.025] group-hover:brightness-[0.36]"
                   />
 
-                  {/* Dark editorial veil + Brass-Gold hover caption overlay */}
+                  {/* Dark veil on hover revealing brass-gold caption */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[#060F1D]/70 opacity-0 transition-opacity duration-300 md:group-hover:opacity-100"
+                    className="pointer-events-none absolute inset-0 bg-[#060F1D]/65 opacity-0 transition-opacity duration-300 md:group-hover:opacity-100"
                   />
 
-                  <figcaption className="pointer-events-none absolute inset-0 hidden flex-col justify-between p-6 opacity-0 transition-opacity duration-300 md:flex md:group-hover:opacity-100 lg:p-8">
+                  <div className="pointer-events-none absolute inset-0 hidden flex-col justify-between p-6 opacity-0 transition-opacity duration-300 md:flex md:group-hover:opacity-100 lg:p-8">
                     <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
-                      <span>Plate {String(idx + 1).padStart(2, '0')}</span>
                       <span>{slot.plateLabel}</span>
+                      <span className="border border-brass/50 bg-[#0A192F]/80 p-1.5">
+                        <Expand size={12} />
+                      </span>
                     </div>
 
                     <div className="border-t border-brass/45 pt-4">
                       <h2 className="font-serif text-2xl font-medium text-brass lg:text-3xl">
                         {photo.title}
                       </h2>
-                      <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-brass/90">
+                      <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-brass/90">
                         {photo.caption}
                       </p>
                     </div>
-                  </figcaption>
+                  </div>
                 </button>
 
-                {/* Mobile & fallback discreet hairline metadata below photo */}
-                <div className="mt-2.5 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-2 md:hidden">
-                  <div>
-                    <h2 className="font-serif text-lg text-brass">{photo.title}</h2>
-                    <p className="mt-0.5 text-xs text-paper/65">{photo.caption}</p>
+                {/* Clean hairline museum label visible at rest */}
+                <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-2.5">
+                  <div className="min-w-0">
+                    <h2 className="truncate font-serif text-base font-medium text-paper transition-colors group-hover:text-brass sm:text-lg">
+                      {photo.title}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-paper/60 md:hidden">{photo.caption}</p>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] text-paper/40">
-                    {String(idx + 1).padStart(2, '0')}
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-brass/80">
+                    Plate {String(idx + 1).padStart(2, '0')}
                   </span>
-                </div>
+                </figcaption>
               </figure>
             )
           })}
@@ -184,7 +202,7 @@ export default function GalleryPage() {
         </div>
       )}
 
-      {/* Minimalist Architectural Lightbox */}
+      {/* Architectural Lightbox Modal */}
       {createPortal(
         current && activeIdx !== null ? (
           <div
@@ -198,7 +216,6 @@ export default function GalleryPage() {
               onClick={(e) => e.stopPropagation()}
               className="relative flex max-h-[92vh] w-full max-w-5xl flex-col border border-brass/45 bg-[#0A192F]"
             >
-              {/* Top Bar */}
               <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
                 <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-brass">
                   Plate {String(activeIdx + 1).padStart(2, '0')} /{' '}
@@ -208,14 +225,13 @@ export default function GalleryPage() {
                   type="button"
                   onClick={() => setActiveIdx(null)}
                   aria-label="Close lightbox"
-                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70 hover:text-brass"
+                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/75 hover:text-brass"
                 >
                   <span>Close</span>
                   <X size={15} />
                 </button>
               </div>
 
-              {/* Image Viewport */}
               <div className="relative flex items-center justify-center bg-[#040914] p-3 sm:p-6">
                 <img
                   src={current.src}
@@ -245,7 +261,6 @@ export default function GalleryPage() {
                 )}
               </div>
 
-              {/* Caption Footer */}
               <div className="border-t border-[var(--border)] px-6 py-4">
                 <h3 className="font-serif text-2xl text-brass">{current.title}</h3>
                 <p className="mt-1 text-sm text-paper/75">{current.caption}</p>

@@ -89,78 +89,140 @@ export default function AchievementsPage() {
                   </div>
                 </div>
 
-                {/* Photographic Evidence Plates (when present) */}
+                {/* Curated Photographic Plates */}
                 {item.images && item.images.length > 0 && (
-                  <div
-                    className={`mt-8 grid grid-cols-1 gap-8 border-t border-[var(--border)] pt-8 md:grid-cols-12 ${
-                      item.images.length > 1 ? 'items-center' : 'items-start'
-                    }`}
-                  >
-                    {item.images.map((media, mIdx) => {
-                      const colSpan =
-                        item.images!.length === 1
-                          ? 'md:col-span-8'
-                          : mIdx === 0
-                            ? 'md:col-span-5'
-                            : 'md:col-span-7'
-
-                      return (
-                        <figure key={media.src} className={`group ${colSpan}`}>
+                  <div className="mt-8 border-t border-[var(--border)] pt-8">
+                    {item.images.length === 2 ? (
+                      /* Balanced Dual Exhibit: Transparent Medal Artifact + Full Uncropped Trophy Portrait */
+                      <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-12">
+                        {/* Left (5 cols): Transparent Gold Medal */}
+                        <figure className="group flex flex-col justify-between md:col-span-5">
                           <button
                             type="button"
-                            onClick={() => setSelectedMedia(media)}
-                            aria-label={`Inspect ${media.caption}`}
-                            className={`relative block w-full cursor-pointer text-left ${
-                              media.transparent
-                                ? 'py-2'
-                                : 'overflow-hidden border border-[var(--border)] transition-colors duration-300 group-hover:border-brass/65'
-                            }`}
+                            onClick={() => setSelectedMedia(item.images![0])}
+                            aria-label={`Inspect ${item.images[0].caption}`}
+                            className="flex flex-1 cursor-pointer items-center justify-center py-4"
                           >
-                            {media.transparent ? (
-                              /* Pure transparent cutout artifact — no background box */
-                              <div className="relative flex items-center justify-center">
-                                <img
-                                  src={media.src}
-                                  alt={media.alt}
-                                  loading="lazy"
-                                  className="max-h-72 w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:max-h-80"
-                                />
-                              </div>
-                            ) : (
-                              <div
-                                className={`relative w-full overflow-hidden ${
-                                  item.images!.length === 1
-                                    ? 'aspect-[16/9]'
-                                    : 'aspect-[3/4] max-h-[440px]'
-                                }`}
-                              >
-                                <img
-                                  src={media.src}
-                                  alt={media.alt}
-                                  loading="lazy"
-                                  className="h-full w-full object-cover object-top transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:brightness-[0.55]"
-                                />
-                                <span
-                                  aria-hidden="true"
-                                  className="pointer-events-none absolute right-3 top-3 border border-brass/50 bg-[#0A192F] p-2 text-brass opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                                >
-                                  <Expand size={14} />
-                                </span>
-                              </div>
-                            )}
+                            <img
+                              src={item.images[0].src}
+                              alt={item.images[0].alt}
+                              loading="lazy"
+                              className="max-h-[340px] w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                            />
                           </button>
 
-                          <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-2">
+                          <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-[var(--border)] pt-2.5">
                             <span className="text-xs leading-relaxed text-paper/75">
-                              {media.caption}
+                              {item.images[0].caption}
                             </span>
                             <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-brass/80">
-                              Fig. {String(idx + 1)}.{mIdx + 1}
+                              Fig. {String(idx + 1)}.1
                             </span>
                           </figcaption>
                         </figure>
-                      )
-                    })}
+
+                        {/* Right (7 cols): Full Standing Trophy Portrait at exact 3:4 natural ratio */}
+                        <figure className="group flex flex-col justify-between md:col-span-7 md:border-l md:border-[var(--border)] md:pl-8">
+                          <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedMedia(item.images![1])}
+                              aria-label={`Inspect ${item.images[1].caption}`}
+                              className="relative block w-full max-w-[290px] shrink-0 cursor-pointer overflow-hidden border border-[var(--border)] transition-colors duration-300 group-hover:border-brass/65"
+                            >
+                              <div className="relative aspect-[3/4] w-full overflow-hidden">
+                                <img
+                                  src={item.images[1].src}
+                                  alt={item.images[1].alt}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover object-center transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:brightness-[0.6]"
+                                />
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute right-2.5 top-2.5 border border-brass/60 bg-[#0A192F] p-1.5 text-brass opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                >
+                                  <Expand size={13} />
+                                </span>
+                              </div>
+                            </button>
+
+                            <div className="space-y-3 pb-1 text-xs leading-relaxed text-paper/65">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">
+                                Presentation Record
+                              </p>
+                              <p>{item.images[1].caption}</p>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedMedia(item.images![1])}
+                                className="cursor-pointer border-b border-brass/50 pb-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/80 transition-colors hover:border-brass hover:text-brass"
+                              >
+                                Inspect Full Plate
+                              </button>
+                            </div>
+                          </div>
+
+                          <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-[var(--border)] pt-2.5">
+                            <span className="text-xs leading-relaxed text-paper/75">
+                              Champion Trophy &amp; Gold Medal Presentation
+                            </span>
+                            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-brass/80">
+                              Fig. {String(idx + 1)}.2
+                            </span>
+                          </figcaption>
+                        </figure>
+                      </div>
+                    ) : (
+                      /* Single Wide Milestone Plate + Editorial Note */
+                      <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
+                        <figure className="group md:col-span-7">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMedia(item.images![0])}
+                            aria-label={`Inspect ${item.images![0].caption}`}
+                            className="relative block w-full cursor-pointer overflow-hidden border border-[var(--border)] transition-colors duration-300 group-hover:border-brass/65"
+                          >
+                            <div className="relative aspect-video w-full overflow-hidden">
+                              <img
+                                src={item.images![0].src}
+                                alt={item.images![0].alt}
+                                loading="lazy"
+                                className="h-full w-full object-cover object-center transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:brightness-[0.6]"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute right-3 top-3 border border-brass/60 bg-[#0A192F] p-2 text-brass opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                              >
+                                <Expand size={14} />
+                              </span>
+                            </div>
+                          </button>
+                        </figure>
+
+                        <div className="flex h-full flex-col justify-between gap-6 md:col-span-5 md:border-l md:border-[var(--border)] md:pl-8">
+                          <div>
+                            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">
+                              Formation Plate
+                            </p>
+                            <p className="mt-3 font-serif text-xl italic leading-relaxed text-paper/90">
+                              {item.images![0].caption}
+                            </p>
+                          </div>
+
+                          <div className="flex items-baseline justify-between border-t border-[var(--border)] pt-3">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedMedia(item.images![0])}
+                              className="cursor-pointer border-b border-brass/50 pb-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/80 transition-colors hover:border-brass hover:text-brass"
+                            >
+                              Inspect Full Plate
+                            </button>
+                            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-brass/80">
+                              Fig. {String(idx + 1)}.1
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </article>
