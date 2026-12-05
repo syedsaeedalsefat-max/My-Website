@@ -112,9 +112,12 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
             {/* Editorial Narrative Column */}
             <div className="md:col-span-8">
-              {/* Paragraph 1 with tightly aligned Brass Drop-Cap */}
-              <p className="text-base leading-[1.85] text-paper/90 sm:text-[1.0625rem] first-letter:float-left first-letter:mr-1 first-letter:mt-0.5 first-letter:font-display first-letter:text-[3.15rem] first-letter:font-semibold first-letter:leading-[0.85] first-letter:text-brass">
-                {profile.bios[theme]}
+              {/* Paragraph 1 with inline raised Brass initial aligned right before first word */}
+              <p className="text-base leading-[1.85] text-paper/90 sm:text-[1.0625rem]">
+                <span className="font-display text-[1.95rem] font-semibold leading-none text-brass">
+                  {profile.bios[theme].charAt(0)}
+                </span>
+                {profile.bios[theme].slice(1)}
               </p>
 
               {/* Thin gold/brass border between paragraphs */}
