@@ -299,7 +299,7 @@ export default function ContactPage() {
               </div>
               <a
                 href={emailUrl}
-                className="group mt-2 flex w-full items-baseline justify-between gap-3 font-serif text-xl font-medium text-paper transition-colors hover:text-brass sm:text-2xl xl:text-[1.65rem]"
+                className="group mt-2 flex w-full items-baseline justify-between gap-3 font-sans text-lg font-semibold tracking-tight text-paper transition-colors hover:text-brass sm:text-2xl xl:text-[1.6rem]"
               >
                 <span className="min-w-0 break-all">{profile.email}</span>
                 <ArrowUpRight
@@ -323,7 +323,7 @@ export default function ContactPage() {
                 href={linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-2 flex w-full items-baseline justify-between gap-3 font-serif text-2xl font-medium text-paper transition-colors hover:text-brass sm:text-3xl xl:text-4xl"
+                className="group mt-2 flex w-full items-baseline justify-between gap-3 font-sans text-2xl font-semibold tracking-tight text-paper transition-colors hover:text-brass sm:text-3xl xl:text-[2rem]"
               >
                 <span className="min-w-0">LinkedIn</span>
                 <ArrowUpRight
@@ -357,7 +357,7 @@ export default function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-2 flex w-full items-baseline justify-between gap-3 font-serif text-2xl font-medium text-paper transition-colors hover:text-brass sm:text-3xl xl:text-4xl"
+                className="group mt-2 flex w-full items-baseline justify-between gap-3 font-sans text-2xl font-semibold tracking-tight text-paper transition-colors hover:text-brass sm:text-3xl xl:text-[2rem]"
               >
                 <span className="min-w-0 break-all">{profile.whatsapp}</span>
                 <ArrowUpRight

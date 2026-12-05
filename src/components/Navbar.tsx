@@ -47,7 +47,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="group inline-flex items-center focus-visible:outline-brass"
           >
-            <span className="font-serif text-lg font-semibold tracking-wide text-paper transition-colors group-hover:text-brass sm:text-xl">
+            <span className="font-sans text-base font-bold uppercase tracking-[0.18em] text-paper transition-colors group-hover:text-brass sm:text-lg">
               SS. SEFAT
             </span>
           </Link>
@@ -151,7 +151,7 @@ export default function Navbar() {
                     }`
                   }
                 >
-                  <span className="font-serif text-base tracking-wide">{item.label}</span>
+                  <span className="font-sans text-sm font-medium uppercase tracking-[0.14em]">{item.label}</span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">
                     {item.path === '/' ? 'Home' : item.path.replace('/', '')}
                   </span>

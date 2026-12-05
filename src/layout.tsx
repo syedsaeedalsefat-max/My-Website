@@ -28,8 +28,8 @@ export default function Layout({ children }: LayoutProps) {
   // On Home, keep center/right crystal clear so background video & cyber canvas shine unobstructed
   const scrimStyle = isHome
     ? theme === 'cyber'
-      ? 'linear-gradient(90deg, rgba(7, 15, 28, 0.72) 0%, rgba(7, 15, 28, 0.36) 36%, rgba(7, 15, 28, 0) 62%)'
-      : 'linear-gradient(90deg, rgba(10, 25, 47, 0.62) 0%, rgba(10, 25, 47, 0.28) 36%, rgba(10, 25, 47, 0) 60%)'
+      ? 'linear-gradient(90deg, rgba(7, 15, 28, 0.84) 0%, rgba(7, 15, 28, 0.46) 38%, rgba(7, 15, 28, 0) 64%)'
+      : 'linear-gradient(90deg, rgba(10, 25, 47, 0.68) 0%, rgba(10, 25, 47, 0.30) 36%, rgba(10, 25, 47, 0) 60%)'
     : undefined
 
   return (
@@ -63,20 +63,20 @@ export default function Layout({ children }: LayoutProps) {
             <aside className="hidden lg:col-span-3 lg:flex lg:flex-col lg:justify-between lg:border-r lg:border-[var(--border)] lg:px-8 lg:py-14">
               <div className="sticky top-28 space-y-8">
                 <div>
-                  <div className="font-serif text-5xl font-normal italic leading-none text-brass/90">
+                  <div className="font-serif text-5xl font-semibold leading-none text-brass/95">
                     {activeRoute.index}
                   </div>
                   <div className="mt-4 h-px w-10 bg-brass" />
-                  <p className="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-paper/75">
+                  <p className="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-paper/80">
                     {activeRoute.label}
                   </p>
                 </div>
 
                 <div className="border-t border-[var(--border)] pt-6">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">
                     {identities[theme].label}
                   </p>
-                  <p className="mt-2 font-serif text-lg font-medium leading-snug text-paper">
+                  <p className="mt-2 font-sans text-base font-semibold leading-snug text-paper">
                     {profile.taglines[theme]}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-paper/65">

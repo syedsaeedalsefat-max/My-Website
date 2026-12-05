@@ -57,14 +57,14 @@ export default function AcademicsPage() {
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/40">
                     {String(idx + 1).padStart(2, '0')} // Period
                   </span>
-                  <div className="mt-1 font-serif text-xl font-medium italic text-brass sm:text-2xl">
+                  <div className="mt-1 font-mono text-lg font-semibold text-brass sm:text-xl">
                     {item.years}
                   </div>
                 </div>
 
-                {/* Col 2: Massive Bold Degree + Muted Institution */}
+                {/* Col 2: Bold Qualification + Muted Institution */}
                 <div className="md:col-span-6">
-                  <h2 className="font-serif text-2xl font-semibold leading-tight tracking-tight text-paper sm:text-4xl">
+                  <h2 className="font-serif text-2xl font-semibold leading-snug tracking-tight text-paper sm:text-3xl">
                     {item.degree}
                   </h2>
                   <p className="mt-2.5 text-sm text-paper/65 sm:text-base">

@@ -105,25 +105,25 @@ export default function HomePage() {
           {theme === 'cyber' ? 'Cyber Mode Engaged' : 'Ready to Sail'}
         </motion.p>
 
-        {/* Massive Serif Headline */}
+        {/* Executive Headline */}
         <motion.h1
           variants={slowFade}
-          className="mt-3 font-serif text-[2.85rem] font-semibold leading-[0.96] tracking-[-0.02em] text-paper sm:text-[4rem] lg:text-[4.5rem] xl:text-[5rem]"
+          className="mt-3.5 font-serif text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.025em] text-paper sm:text-[3.85rem] lg:text-[4.35rem] xl:text-[4.85rem]"
         >
           <span className="block whitespace-nowrap">Syed Saeed</span>
-          <span className="mt-1 block italic font-medium text-paper/95">Al Sefat</span>
+          <span className="mt-0.5 block font-medium text-paper/90">Al Sefat</span>
         </motion.h1>
 
         {/* Role Attribution + Institution Line */}
         <motion.div
           variants={slowFade}
-          className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-l border-brass/75 pl-4"
+          className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-l-2 border-brass/80 pl-4"
         >
-          <span className="font-serif text-lg italic text-brass sm:text-xl">
+          <span className="font-sans text-base font-semibold tracking-tight text-brass sm:text-lg">
             {profile.taglines[theme]}
           </span>
           <span className="text-paper/35" aria-hidden="true">
-            —
+            ·
           </span>
           <span className="font-mono text-xs uppercase tracking-[0.16em] text-paper/80">
             {profile.logos[theme].alt}
@@ -149,28 +149,28 @@ export default function HomePage() {
                       className={`shrink-0 font-mono text-[11px] tabular-nums transition-colors ${
                         item.active
                           ? 'text-brass'
-                          : 'text-paper/45 group-hover:text-brass'
+                          : 'text-paper/50 group-hover:text-brass'
                       }`}
                     >
                       {item.index}
                     </span>
-                    <span className="inline-block whitespace-nowrap font-serif text-xl tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-2 sm:text-[1.45rem]">
+                    <span className="inline-block whitespace-nowrap font-sans text-lg font-medium tracking-[-0.01em] transition-transform duration-300 ease-out group-hover:translate-x-2 sm:text-[1.2rem]">
                       {item.label}
                     </span>
                   </span>
 
                   <span className="flex shrink-0 items-center gap-2.5">
-                    <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-paper/55 transition-colors group-hover:text-paper/85 sm:inline">
+                    <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-paper/70 transition-colors group-hover:text-paper/95 sm:inline">
                       {item.meta}
                     </span>
                     {item.active ? (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-brass">
+                      <span className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brass">
                         Active
                       </span>
                     ) : (
                       <ArrowRight
                         size={14}
-                        className="text-paper/40 transition-all duration-300 group-hover:translate-x-1 group-hover:text-brass"
+                        className="text-paper/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-brass"
                       />
                     )}
                   </span>

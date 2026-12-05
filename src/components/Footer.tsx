@@ -32,11 +32,11 @@ export default function Footer() {
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
               {theme === 'maritime' ? 'Register // Maritime' : 'Register // Cyber'}
             </p>
-            <p className="mt-2 font-serif text-base italic text-paper/80">
+            <p className="mt-2 font-sans text-sm font-medium text-paper/85">
               {identities[theme].label}
             </p>
           </div>
-          <p className="font-mono text-[11px] tracking-[0.12em] text-paper/45">
+          <p className="font-mono text-[11px] tracking-[0.12em] text-paper/50">
             © {year} {profile.name}
           </p>
         </div>
@@ -45,10 +45,10 @@ export default function Footer() {
         <div className="grid gap-10 px-5 py-8 sm:grid-cols-12 lg:col-span-9 lg:px-12 lg:py-10">
           {/* Affiliation Column */}
           <div className="sm:col-span-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">
               Appointment
             </p>
-            <p className="mt-2.5 font-serif text-lg font-medium text-paper">
+            <p className="mt-2.5 font-sans text-base font-semibold text-paper">
               {profile.taglines[theme]}
             </p>
             <p className="mt-1 text-sm text-paper/65">{identities[theme].headline}</p>

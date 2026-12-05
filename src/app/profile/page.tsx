@@ -54,11 +54,11 @@ export default function ProfilePage() {
           02 // Editorial Profile
         </p>
         <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h1 className="font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-6xl">
+          <h1 className="font-serif text-4xl font-semibold leading-[1.04] tracking-tight text-paper sm:text-5xl lg:text-6xl">
             {profile.name}
           </h1>
-          <p className="font-serif text-lg italic text-brass md:text-right">
-            {identities[theme].label} — {profile.taglines[theme]}
+          <p className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-brass md:text-right">
+            {identities[theme].label} · {profile.taglines[theme]}
           </p>
         </div>
       </header>
@@ -93,7 +93,7 @@ export default function ProfilePage() {
               {activeEducation.map((item) => (
                 <div key={item.degree} className="py-3.5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h2 className="font-serif text-lg font-medium text-paper">
+                    <h2 className="font-sans text-base font-semibold text-paper">
                       {item.degree}
                     </h2>
                     <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-brass">
@@ -164,10 +164,10 @@ export default function ProfilePage() {
               <dl className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
                 {quickFacts.map((fact) => (
                   <div key={fact.label} className="py-3">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/50">
                       {fact.label}
                     </dt>
-                    <dd className="mt-1 font-serif text-base text-paper">
+                    <dd className="mt-1 font-sans text-sm font-medium text-paper">
                       {fact.value}
                     </dd>
                   </div>

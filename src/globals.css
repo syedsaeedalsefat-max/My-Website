@@ -57,8 +57,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -113,7 +112,7 @@ html[data-device='mobile'] .film-grain {
 }
 
 .editorial-kicker {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -183,7 +182,7 @@ html[data-device='mobile'] .film-grain {
   border: 1px solid var(--border-accent);
   background-color: var(--bg);
   color: var(--accent);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.16em;
