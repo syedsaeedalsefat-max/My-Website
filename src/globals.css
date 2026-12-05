@@ -15,7 +15,7 @@
   --border: rgba(244, 244, 240, 0.14);
   --border-strong: rgba(244, 244, 240, 0.28);
   --border-accent: rgba(212, 175, 55, 0.55);
-  --scrim: rgba(10, 25, 47, 0.45);
+  --scrim: rgba(10, 25, 47, 0.56);
 }
 
 [data-theme='cyber'] {
@@ -30,7 +30,7 @@
   --border: rgba(244, 244, 240, 0.15);
   --border-strong: rgba(244, 244, 240, 0.30);
   --border-accent: rgba(212, 175, 55, 0.6);
-  --scrim: rgba(7, 15, 28, 0.50);
+  --scrim: rgba(7, 15, 28, 0.58);
 }
 
 @theme inline {

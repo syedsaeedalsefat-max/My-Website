@@ -20,7 +20,7 @@ const SECURITY_HEADERS: Record<string, string> = {
     "img-src 'self' data: blob: https://i.ytimg.com https://yt3.ggpht.com",
     "media-src 'self' blob: data:",
     "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
-    "connect-src 'self' ws: wss: https://www.youtube.com https://*.googlevideo.com",
+    "connect-src 'self' ws: wss: https://www.youtube.com https://*.googlevideo.com https://formsubmit.co",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
