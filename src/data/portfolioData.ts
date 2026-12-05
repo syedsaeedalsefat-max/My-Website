@@ -119,11 +119,54 @@ export const skills = {
   soft: [] as string[],
 }
 
-export const achievements: { title: string; description: string; year: string }[] = [
+export interface AchievementMedia {
+  src: string
+  alt: string
+  caption: string
+  /** Transparent PNG artifact rendered directly against background without a backing box */
+  transparent?: boolean
+}
+
+export interface AchievementItem {
+  title: string
+  description: string
+  year: string
+  category: string
+  images?: AchievementMedia[]
+}
+
+export const achievements: AchievementItem[] = [
   {
     title: 'Gold Medal',
     description: 'Bangladesh National Taekwondo Championship',
     year: '2023',
+    category: 'National Championship',
+    images: [
+      {
+        src: '/images/achievements/gold-medal.png',
+        alt: 'Gold Medal — National School & College Taekwondo Championship 2023',
+        caption: 'National School & College Taekwondo Championship Gold Medal (2023)',
+        transparent: true,
+      },
+      {
+        src: '/images/achievements/taekwondo-champion.jpg',
+        alt: 'Syed Saeed Al Sefat holding championship trophy and wearing the Gold Medal',
+        caption: 'Championship trophy and Gold Medal presentation at Adamjee Cantonment College',
+      },
+    ],
+  },
+  {
+    title: 'Band Commander',
+    description: 'Led the school band as Band Commander at Nirjhor Cantonment Public School & College.',
+    year: '2022',
+    category: 'Cadet Leadership',
+    images: [
+      {
+        src: '/images/gallery/band-commander.jpg',
+        alt: 'Band Commander at Nirjhor Cantonment Public School & College',
+        caption: 'Commanding the school band during parade formation at NCPSC',
+      },
+    ],
   },
 ]
 
