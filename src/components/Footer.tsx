@@ -1,111 +1,138 @@
-import { motion } from 'framer-motion'
-import { Mail, Linkedin, Github, MessageCircle, ArrowUpRight } from 'lucide-react'
-import { QRCodeSVG } from 'qrcode.react'
-import Section, { slideIn } from './Section'
-import { profile } from '../data/portfolioData'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, ArrowUp } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext'
+import { profile, identities } from '../data/portfolioData'
 import { sanitizeExternalUrl } from '../utils/security'
+import { EDITORIAL_ROUTES } from './Navbar'
 
 export default function Footer() {
+  const { theme } = useTheme()
+  const year = new Date().getFullYear()
   const emailUrl = sanitizeExternalUrl(`mailto:${profile.email}`)
   const whatsappUrl = sanitizeExternalUrl(`https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`)
 
   const socials = [
-    { href: profile.socials.linkedin, icon: Linkedin, label: 'LinkedIn' },
-    { href: profile.socials.github, icon: Github, label: 'GitHub' },
-  ].filter((l) => l.href)
+    { href: profile.socials.linkedin, label: 'LinkedIn' },
+    { href: profile.socials.github, label: 'GitHub' },
+  ].filter((s) => Boolean(s.href))
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
-    <>
-      <Section id="contact" title="Get in Touch" index="06">
-        <div className="grid gap-6 md:grid-cols-2">
-          {/* Email + QR Card */}
-          <motion.a
-            variants={slideIn}
-            href={emailUrl}
-            whileHover={{ y: -5, scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
-            className="glass-card contact-card flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-7"
-          >
-            <div className="flex min-w-0 items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-                <Mail size={22} />
-              </span>
-              <div className="min-w-0">
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent2">
-                  Email
-                </span>
-                <div className="mt-1 break-all text-base font-bold text-fg sm:text-lg">
-                  {profile.email}
-                </div>
-                <p className="mt-1 flex items-center gap-1 text-xs text-muted">
-                  Click or scan to write <ArrowUpRight size={13} />
-                </p>
-              </div>
-            </div>
-            <div className="self-end rounded-xl bg-white p-2.5 shadow-md sm:self-auto">
-              <QRCodeSVG value={emailUrl} size={72} level="M" />
-            </div>
-          </motion.a>
-
-          {/* WhatsApp + QR Card */}
-          <motion.a
-            variants={slideIn}
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ y: -5, scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
-            className="glass-card contact-card flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-7"
-          >
-            <div className="flex min-w-0 items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-                <MessageCircle size={22} />
-              </span>
-              <div className="min-w-0">
-                <span className="text-xs font-semibold uppercase tracking-wider text-accent2">
-                  WhatsApp
-                </span>
-                <div className="mt-1 text-base font-bold text-fg sm:text-xl">
-                  {profile.whatsapp}
-                </div>
-                <p className="mt-1 flex items-center gap-1 text-xs text-muted">
-                  Direct instant chat <ArrowUpRight size={13} />
-                </p>
-              </div>
-            </div>
-            <div className="self-end rounded-xl bg-white p-2.5 shadow-md sm:self-auto">
-              <QRCodeSVG value={whatsappUrl} size={72} level="M" />
-            </div>
-          </motion.a>
+    <footer
+      className="relative z-20 border-t border-[var(--border)] text-paper transition-colors duration-300"
+      style={{ backgroundColor: 'var(--bg)' }}
+    >
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 lg:grid-cols-12">
+        {/* Left Rail Colophon — aligned cleanly under Layout rail */}
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] px-5 py-8 lg:col-span-3 lg:border-b-0 lg:border-r lg:px-8 lg:py-10">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
+              {theme === 'maritime' ? 'Register // Maritime' : 'Register // Cyber'}
+            </p>
+            <p className="mt-2 font-serif text-base italic text-paper/80">
+              {identities[theme].label}
+            </p>
+          </div>
+          <p className="font-mono text-[11px] tracking-[0.12em] text-paper/45">
+            © {year} {profile.name}
+          </p>
         </div>
 
-        {/* Social Links Row */}
-        {socials.length > 0 && (
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            {socials.map(({ href, icon: Icon, label }) => (
-              <motion.a
-                key={label}
-                variants={slideIn}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                whileHover={{ y: -3, scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                className="glass-card flex items-center gap-3 px-5 py-3 text-sm font-semibold text-fg hover:text-accent transition"
-              >
-                <Icon size={18} className="text-accent" />
-                <span>{label}</span>
-                <ArrowUpRight size={14} className="text-muted" />
-              </motion.a>
-            ))}
+        {/* Right Asymmetrical Editorial Footer Grid */}
+        <div className="grid gap-10 px-5 py-8 sm:grid-cols-12 lg:col-span-9 lg:px-12 lg:py-10">
+          {/* Affiliation Column */}
+          <div className="sm:col-span-5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+              Appointment
+            </p>
+            <p className="mt-2.5 font-serif text-lg font-medium text-paper">
+              {profile.taglines[theme]}
+            </p>
+            <p className="mt-1 text-sm text-paper/65">{identities[theme].headline}</p>
+            <p className="mt-1 text-xs text-paper/45">{identities[theme].description}</p>
           </div>
-        )}
-      </Section>
 
-      <footer className="border-t border-line/60 px-5 py-8 text-center text-xs text-muted">
-        <p>© {new Date().getFullYear()} {profile.name} · All rights reserved.</p>
-      </footer>
-    </>
+          {/* Index Routes Column */}
+          <div className="sm:col-span-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+              Index
+            </p>
+            <ul className="mt-2.5 space-y-1.5">
+              {EDITORIAL_ROUTES.map((r) => (
+                <li key={r.path}>
+                  <Link
+                    to={r.path}
+                    className="inline-flex items-baseline gap-2 text-xs text-paper/70 transition-colors hover:text-brass"
+                  >
+                    <span className="font-mono text-[10px] tabular-nums text-paper/35">
+                      {r.index}
+                    </span>
+                    <span>{r.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Correspondence Column */}
+          <div className="flex flex-col justify-between gap-6 sm:col-span-4">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
+                Correspondence
+              </p>
+              <ul className="mt-2.5 space-y-2 text-xs">
+                <li>
+                  <a
+                    href={emailUrl}
+                    className="editorial-link inline-flex items-center gap-1 break-all text-paper/80"
+                  >
+                    <span>{profile.email}</span>
+                    <ArrowUpRight size={12} className="shrink-0 text-brass" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link inline-flex items-center gap-1 text-paper/80"
+                  >
+                    <span>{profile.whatsapp}</span>
+                    <ArrowUpRight size={12} className="shrink-0 text-brass" />
+                  </a>
+                </li>
+                {socials.map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={sanitizeExternalUrl(s.href)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-link inline-flex items-center gap-1 text-paper/80"
+                    >
+                      <span>{s.label}</span>
+                      <ArrowUpRight size={12} className="shrink-0 text-brass" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="sm:text-right">
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/55 transition-colors hover:text-brass"
+              >
+                <span>Return Top</span>
+                <ArrowUp size={12} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
   )
 }

@@ -1,45 +1,24 @@
-import { motion, AnimatePresence } from 'framer-motion'
-import { useTheme } from './context/ThemeContext'
-import BackgroundFX from './components/BackgroundFX'
-import MusicPlayer from './components/MusicPlayer'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Achievements from './components/Achievements'
-import Academics from './components/Academics'
-import Gallery from './components/Gallery'
-import ExtraCurricular from './components/ExtraCurricular'
-import Footer from './components/Footer'
+import { Routes, Route } from 'react-router-dom'
+import Layout from './layout'
+import HomePage from './app/page'
+import ProfilePage from './app/profile/page'
+import AchievementsPage from './app/achievements/page'
+import AcademicsPage from './app/academics/page'
+import GalleryPage from './app/gallery/page'
+import ContactPage from './app/contact/page'
 
 export default function App() {
-  const { theme } = useTheme()
-
   return (
-    <div className="relative min-h-screen text-fg">
-      <BackgroundFX />
-      <MusicPlayer />
-      <div className="relative z-10">
-        <Navbar />
-        <AnimatePresence mode="wait">
-          <motion.main
-            key={theme}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <Hero />
-            <About />
-            <Skills />
-            <Achievements />
-            <Academics />
-            <Gallery />
-            <ExtraCurricular />
-          </motion.main>
-        </AnimatePresence>
-        <Footer />
-      </div>
-    </div>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/academics" element={<AcademicsPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </Layout>
   )
 }

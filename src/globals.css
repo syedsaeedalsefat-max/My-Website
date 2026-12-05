@@ -1,0 +1,199 @@
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+/* ─── Theme Tokens: Controlled by <html data-theme="maritime | cyber"> ─── */
+:root,
+[data-theme='maritime'] {
+  --bg: #0A192F;
+  --bg-deep: #060F1D;
+  --surface: #0F223D;
+  --fg: #F4F4F0;
+  --muted: #A8B2C1;
+  --subtle: #6F7C91;
+  --accent: #D4AF37;
+  --accent-muted: #A88928;
+  --border: rgba(244, 244, 240, 0.14);
+  --border-strong: rgba(244, 244, 240, 0.28);
+  --border-accent: rgba(212, 175, 55, 0.55);
+  --scrim: rgba(10, 25, 47, 0.72);
+}
+
+[data-theme='cyber'] {
+  --bg: #070F1C;
+  --bg-deep: #040914;
+  --surface: #0C1829;
+  --fg: #F4F4F0;
+  --muted: #A3AEBD;
+  --subtle: #6A7688;
+  --accent: #D4AF37;
+  --accent-muted: #A88928;
+  --border: rgba(244, 244, 240, 0.15);
+  --border-strong: rgba(244, 244, 240, 0.30);
+  --border-accent: rgba(212, 175, 55, 0.6);
+  --scrim: rgba(7, 15, 28, 0.76);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--border);
+}
+
+/* ─── Base Editorial Reset ─── */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  background-color: #0A192F;
+  color: #F4F4F0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  touch-action: manipulation;
+  line-height: 1.6;
+}
+
+#root {
+  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+}
+
+::selection {
+  background-color: #D4AF37;
+  color: #0A192F;
+}
+
+:focus-visible {
+  outline: 1px solid #D4AF37;
+  outline-offset: 3px;
+}
+
+/* ─── Global Film Grain / Paper Noise Overlay ─── */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.055;
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Lighter grain on mobile devices to keep touch scrolling locked at 60fps */
+html[data-device='mobile'] .film-grain {
+  opacity: 0.035;
+}
+
+/* ─── Editorial Rules & Structural Typography ─── */
+.editorial-rule {
+  border-color: var(--border);
+}
+
+.editorial-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-block;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover {
+  color: var(--accent);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ─── Subdued Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 244, 240, 0.18);
+  border: 2px solid var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.65);
+}
+
+/* ─── Restrained Editorial Music Control (no pill/glassmorphism/glow) ─── */
+.music-btn {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-accent);
+  background-color: var(--bg);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.music-btn:hover {
+  background-color: var(--accent);
+  color: #0A192F;
+  border-color: var(--accent);
+}

@@ -1,138 +1,181 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
-import { Anchor, Terminal, Menu, X } from 'lucide-react'
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
-import { navLinks, skills, achievements, extraCurricular } from '../data/portfolioData'
+import { achievements } from '../data/portfolioData'
+
+export interface EditorialRoute {
+  index: string
+  path: string
+  label: string
+}
+
+const BASE_ROUTES = [
+  { path: '/', label: 'Overview' },
+  { path: '/profile', label: 'Profile' },
+  ...(achievements.length ? [{ path: '/achievements', label: 'Achievements' }] : []),
+  { path: '/academics', label: 'Academics' },
+  { path: '/gallery', label: 'Gallery' },
+  { path: '/contact', label: 'Contact' },
+]
+
+export const EDITORIAL_ROUTES: readonly EditorialRoute[] = BASE_ROUTES.map((r, i) => ({
+  ...r,
+  index: String(i + 1).padStart(2, '0'),
+}))
 
 export default function Navbar() {
   const { theme, setTheme } = useTheme()
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 })
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const hasContent: Record<string, boolean> = {
-    skills: Object.values(skills).some((s) => s.length),
-    achievements: achievements.length > 0,
-    extra: extraCurricular.length > 0,
-  }
-  const links = navLinks.filter((l) => hasContent[l.id] !== false)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-line bg-bg/85 backdrop-blur-xl shadow-[0_1px_0_var(--border)]'
-          : 'bg-transparent'
-      }`}
+    <header
+      className="sticky top-0 z-30 border-b border-[var(--border)] text-paper transition-colors duration-300"
+      style={{ backgroundColor: 'var(--bg)' }}
     >
-      {/* Scroll progress bar */}
-      <motion.div
-        style={{
-          scaleX: progress,
-          background: 'linear-gradient(90deg, var(--accent), var(--accent2))',
-          boxShadow: '0 0 8px var(--glow)',
-        }}
-        className="absolute inset-x-0 top-0 h-[2px] origin-left"
-      />
-
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        {/* Logo */}
-        <a
-          href="#top"
-          className="flex items-center gap-2 font-bold tracking-tight text-fg text-lg select-none"
-        >
-          <span className="grad-text font-extrabold tracking-widest">SEFAT</span>
-        </a>
-
-        {/* Desktop nav links */}
-        <ul className="hidden items-center gap-6 md:flex">
-          {links.map((l) => (
-            <li key={l.id}>
-              <a href={`#${l.id}`} className="nav-link">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Right: mode toggle + hamburger */}
-        <div className="flex items-center gap-3">
-          {/* Pill mode toggle */}
-          <div className="mode-pill">
-            {(['maritime', 'cyber'] as const).map((t) => (
-              <button
-                key={t}
-                onClick={() => setTheme(t)}
-                className={`mode-pill-btn ${theme === t ? 'active' : ''}`}
-                aria-label={`Switch to ${t} mode`}
-              >
-                {theme === t && (
-                  <motion.span
-                    layoutId="mode-pill-bg"
-                    className="absolute inset-0 rounded-full bg-accent"
-                    style={{ zIndex: -1 }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-                  />
-                )}
-                {t === 'maritime' ? <Anchor size={13} /> : <Terminal size={13} />}
-                <span>{t === 'maritime' ? 'Navy' : 'Cyber'}</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Hamburger */}
-          <button
-            className="md:hidden rounded-full p-2 text-muted hover:text-fg hover:bg-surface/60 transition"
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-stretch">
+        {/* Left Masthead Cell — aligned with Layout left architectural column */}
+        <div className="col-span-7 flex items-center justify-between px-5 py-4 sm:col-span-6 lg:col-span-3 lg:border-r lg:border-[var(--border)] lg:px-8">
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="group inline-flex flex-col leading-none focus-visible:outline-brass"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
+              Folio // {theme === 'maritime' ? 'Sea' : 'Sec'}
+            </span>
+            <span className="mt-1 font-serif text-lg font-semibold tracking-tight text-paper transition-colors group-hover:text-brass sm:text-xl">
+              S. S. Al Sefat
+            </span>
+          </Link>
         </div>
-      </nav>
 
-      {/* Mobile drawer */}
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: 'easeInOut' }}
-            className="overflow-hidden border-t border-line bg-bg/95 backdrop-blur-xl md:hidden"
-          >
-            {links.map((l, i) => (
-              <motion.li
-                key={l.id}
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
+        {/* Right Editorial Nav + Mode Switcher Cell */}
+        <div className="col-span-5 flex items-center justify-end gap-6 px-5 py-4 sm:col-span-6 lg:col-span-9 lg:justify-between lg:px-12">
+          {/* Desktop Multi-Page Links with Clear Active State */}
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-7">
+              {EDITORIAL_ROUTES.map((item) => (
+                <li key={item.path}>
+                  <NavLink
+                    to={item.path}
+                    end={item.path === '/'}
+                    className={({ isActive }) =>
+                      `group inline-flex items-baseline gap-1.5 border-b pb-1 text-xs uppercase tracking-[0.16em] transition-colors duration-200 ${
+                        isActive
+                          ? 'border-brass font-semibold text-brass'
+                          : 'border-transparent font-medium text-paper/65 hover:border-paper/30 hover:text-paper'
+                      }`
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <span
+                          className={`font-mono text-[10px] tabular-nums ${
+                            isActive
+                              ? 'text-brass'
+                              : 'text-paper/35 transition-colors group-hover:text-paper/65'
+                          }`}
+                        >
+                          {item.index}
+                        </span>
+                        <span>{item.label}</span>
+                      </>
+                    )}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Sleek Typographic Mode Toggle ('Navy / Cyber') + Mobile Menu Button */}
+          <div className="flex items-center gap-5">
+            <div
+              role="group"
+              aria-label="Theme mode toggle"
+              className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em]"
+            >
+              <span className="hidden text-paper/35 xl:inline">Mode</span>
+              <button
+                type="button"
+                onClick={() => setTheme('maritime')}
+                aria-pressed={theme === 'maritime'}
+                className={`cursor-pointer border-b pb-0.5 transition-colors ${
+                  theme === 'maritime'
+                    ? 'border-brass font-semibold text-brass'
+                    : 'border-transparent text-paper/45 hover:text-paper'
+                }`}
               >
-                <a
-                  href={`#${l.id}`}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 px-6 py-3.5 text-muted hover:text-accent font-medium transition border-b border-line/40"
+                Navy
+              </button>
+              <span className="text-paper/30" aria-hidden="true">
+                /
+              </span>
+              <button
+                type="button"
+                onClick={() => setTheme('cyber')}
+                aria-pressed={theme === 'cyber'}
+                className={`cursor-pointer border-b pb-0.5 transition-colors ${
+                  theme === 'cyber'
+                    ? 'border-brass font-semibold text-brass'
+                    : 'border-transparent text-paper/45 hover:text-paper'
+                }`}
+              >
+                Cyber
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="inline-flex items-center gap-1.5 border border-[var(--border)] px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:border-brass hover:text-brass lg:hidden"
+            >
+              {mobileOpen ? <X size={14} /> : <Menu size={14} />}
+              <span className="hidden sm:inline">{mobileOpen ? 'Close' : 'Index'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer — solid naval register, hairline separated */}
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile Primary"
+          className="border-t border-[var(--border)] lg:hidden"
+          style={{ backgroundColor: 'var(--bg-deep)' }}
+        >
+          <ul className="divide-y divide-[var(--border)]">
+            {EDITORIAL_ROUTES.map((item) => (
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  end={item.path === '/'}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between px-5 py-3.5 text-sm transition-colors ${
+                      isActive
+                        ? 'border-l-2 border-brass bg-[var(--surface)] font-medium text-brass'
+                        : 'border-l-2 border-transparent text-paper/75 hover:text-paper'
+                    }`
+                  }
                 >
-                  <span className="text-accent/50 text-xs font-mono tabular-nums">
-                    {String(i + 1).padStart(2, '0')}
+                  <span className="flex items-center gap-3">
+                    <span className="font-mono text-xs tabular-nums text-brass/80">
+                      {item.index}
+                    </span>
+                    <span className="font-serif text-base tracking-wide">{item.label}</span>
                   </span>
-                  {l.label}
-                </a>
-              </motion.li>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">
+                    {item.path === '/' ? 'Home' : item.path.replace('/', '')}
+                  </span>
+                </NavLink>
+              </li>
             ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-    </motion.header>
+          </ul>
+        </nav>
+      )}
+    </header>
   )
 }
