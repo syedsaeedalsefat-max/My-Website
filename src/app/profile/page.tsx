@@ -50,11 +50,11 @@ export default function ProfilePage() {
     >
       {/* Magazine Masthead Header */}
       <header className="border-b border-brass/50 pb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-brass">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">
           02 // Editorial Profile
         </p>
         <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h1 className="font-serif text-4xl font-semibold leading-[1.04] tracking-tight text-paper sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-5xl lg:text-6xl">
             {profile.name}
           </h1>
           <p className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-brass md:text-right">
@@ -130,7 +130,7 @@ export default function ProfilePage() {
 
               {/* Editorial Callout & Cross-Link */}
               <div className="space-y-4">
-                <blockquote className="font-serif text-xl italic leading-relaxed text-brass/95">
+                <blockquote className="font-display text-lg font-medium leading-relaxed text-brass/95 sm:text-xl">
                   “{identities[theme].description}”
                 </blockquote>
                 <div className="pt-2 flex flex-wrap gap-6">

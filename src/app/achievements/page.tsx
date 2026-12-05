@@ -31,11 +31,11 @@ export default function AchievementsPage() {
     >
       {/* Editorial Header */}
       <header className="border-b border-brass/50 pb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-brass">
-          03 // Honours & Leadership
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">
+          03 // Honours &amp; Leadership
         </p>
         <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h1 className="font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-6xl">
+          <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-5xl lg:text-6xl">
             Achievements
           </h1>
           <p className="max-w-sm text-sm leading-relaxed text-paper/65">
@@ -203,7 +203,7 @@ export default function AchievementsPage() {
                             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brass">
                               Formation Plate
                             </p>
-                            <p className="mt-3 font-serif text-xl italic leading-relaxed text-paper/90">
+                            <p className="mt-3 font-display text-lg font-medium leading-relaxed text-paper/90">
                               {item.images![0].caption}
                             </p>
                           </div>

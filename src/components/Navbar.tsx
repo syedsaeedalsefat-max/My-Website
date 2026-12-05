@@ -47,7 +47,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="group inline-flex items-center focus-visible:outline-brass"
           >
-            <span className="font-sans text-base font-bold uppercase tracking-[0.18em] text-paper transition-colors group-hover:text-brass sm:text-lg">
+            <span className="font-display text-base font-bold uppercase tracking-[0.16em] text-paper transition-colors group-hover:text-brass sm:text-lg">
               SS. SEFAT
             </span>
           </Link>

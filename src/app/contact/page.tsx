@@ -128,10 +128,10 @@ export default function ContactPage() {
     >
       {/* Minimalist Header */}
       <header className="border-b border-brass/50 pb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-brass">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">
           06 // Correspondence
         </p>
-        <h1 className="mt-4 font-serif text-5xl font-semibold leading-[0.98] tracking-tight text-paper sm:text-7xl">
+        <h1 className="mt-4 font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] text-paper sm:text-6xl">
           Let&rsquo;s Connect
         </h1>
       </header>

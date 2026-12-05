@@ -100,32 +100,32 @@ export default function HomePage() {
         {/* Small, tracked-out, uppercase label above the name */}
         <motion.p
           variants={slowFade}
-          className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-brass"
+          className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brass"
         >
           {theme === 'cyber' ? 'Cyber Mode Engaged' : 'Ready to Sail'}
         </motion.p>
 
-        {/* Executive Headline */}
+        {/* Executive Display Headline */}
         <motion.h1
           variants={slowFade}
-          className="mt-3.5 font-serif text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.025em] text-paper sm:text-[3.85rem] lg:text-[4.35rem] xl:text-[4.85rem]"
+          className="mt-3 font-display text-[2.75rem] font-bold leading-[1.03] tracking-[-0.03em] text-paper sm:text-[3.75rem] lg:text-[4.25rem] xl:text-[4.75rem]"
         >
           <span className="block whitespace-nowrap">Syed Saeed</span>
-          <span className="mt-0.5 block font-medium text-paper/90">Al Sefat</span>
+          <span className="mt-0.5 block font-semibold text-paper/90">Al Sefat</span>
         </motion.h1>
 
         {/* Role Attribution + Institution Line */}
         <motion.div
           variants={slowFade}
-          className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 border-l-2 border-brass/80 pl-4"
+          className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-l-2 border-brass/80 pl-4"
         >
-          <span className="font-sans text-base font-semibold tracking-tight text-brass sm:text-lg">
+          <span className="font-display text-base font-semibold tracking-tight text-brass sm:text-lg">
             {profile.taglines[theme]}
           </span>
           <span className="text-paper/35" aria-hidden="true">
             ·
           </span>
-          <span className="font-mono text-xs uppercase tracking-[0.16em] text-paper/80">
+          <span className="text-xs font-medium uppercase tracking-[0.14em] text-paper/80">
             {profile.logos[theme].alt}
           </span>
         </motion.div>
@@ -138,7 +138,7 @@ export default function HomePage() {
         >
           <ul className="divide-y divide-[var(--border)]">
             {listItems.map((item) => {
-              const rowClass = `group flex w-full items-baseline justify-between gap-3 py-3 text-left transition-colors duration-300 ${
+              const rowClass = `group flex w-full items-baseline justify-between gap-3 py-3.5 text-left transition-colors duration-300 ${
                 item.active ? 'text-brass' : 'text-paper hover:text-brass'
               }`
 
@@ -146,7 +146,7 @@ export default function HomePage() {
                 <>
                   <span className="flex min-w-0 items-baseline gap-3.5">
                     <span
-                      className={`shrink-0 font-mono text-[11px] tabular-nums transition-colors ${
+                      className={`shrink-0 text-[11px] font-medium tabular-nums transition-colors ${
                         item.active
                           ? 'text-brass'
                           : 'text-paper/50 group-hover:text-brass'
@@ -154,17 +154,17 @@ export default function HomePage() {
                     >
                       {item.index}
                     </span>
-                    <span className="inline-block whitespace-nowrap font-sans text-lg font-medium tracking-[-0.01em] transition-transform duration-300 ease-out group-hover:translate-x-2 sm:text-[1.2rem]">
+                    <span className="inline-block whitespace-nowrap font-display text-lg font-semibold tracking-[-0.015em] transition-transform duration-300 ease-out group-hover:translate-x-2 sm:text-[1.2rem]">
                       {item.label}
                     </span>
                   </span>
 
                   <span className="flex shrink-0 items-center gap-2.5">
-                    <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-paper/70 transition-colors group-hover:text-paper/95 sm:inline">
+                    <span className="hidden text-[11px] font-medium tracking-[0.06em] text-paper/65 transition-colors group-hover:text-paper/95 sm:inline">
                       {item.meta}
                     </span>
                     {item.active ? (
-                      <span className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-brass">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brass">
                         Active
                       </span>
                     ) : (

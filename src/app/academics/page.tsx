@@ -22,11 +22,11 @@ export default function AcademicsPage() {
     >
       {/* Editorial Header */}
       <header className="border-b border-brass/50 pb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-brass">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">
           04 // Academic Ledger
         </p>
         <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h1 className="font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-paper sm:text-6xl">
+          <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-5xl lg:text-6xl">
             Academics
           </h1>
           <p className="max-w-sm text-sm leading-relaxed text-paper/60">
