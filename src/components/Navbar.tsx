@@ -50,8 +50,8 @@ export default function Navbar() {
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
               Folio // {theme === 'maritime' ? 'Sea' : 'Sec'}
             </span>
-            <span className="mt-1 font-serif text-lg font-semibold tracking-tight text-paper transition-colors group-hover:text-brass sm:text-xl">
-              S. S. Al Sefat
+            <span className="mt-1 font-serif text-lg font-semibold tracking-wide text-paper transition-colors group-hover:text-brass sm:text-xl">
+              SS. SEFAT
             </span>
           </Link>
         </div>
