@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { achievements } from '../data/portfolioData'
@@ -27,6 +27,8 @@ export const EDITORIAL_ROUTES: readonly EditorialRoute[] = BASE_ROUTES.map((r, i
 export default function Navbar() {
   const { theme, setTheme } = useTheme()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   return (
     <header
@@ -34,8 +36,12 @@ export default function Navbar() {
       style={{ backgroundColor: 'var(--bg)' }}
     >
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-stretch">
-        {/* Left Masthead Cell — aligned with Layout left architectural column */}
-        <div className="col-span-7 flex items-center justify-between px-5 py-4 sm:col-span-6 lg:col-span-3 lg:border-r lg:border-[var(--border)] lg:px-8">
+        {/* Left Masthead Cell — aligned cleanly to layout left edge */}
+        <div
+          className={`col-span-7 flex items-center justify-between px-5 py-4 sm:col-span-6 lg:col-span-3 lg:px-8 ${
+            isHome ? '' : 'lg:border-r lg:border-[var(--border)]'
+          }`}
+        >
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}

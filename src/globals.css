@@ -15,7 +15,7 @@
   --border: rgba(244, 244, 240, 0.14);
   --border-strong: rgba(244, 244, 240, 0.28);
   --border-accent: rgba(212, 175, 55, 0.55);
-  --scrim: rgba(10, 25, 47, 0.72);
+  --scrim: rgba(10, 25, 47, 0.45);
 }
 
 [data-theme='cyber'] {
@@ -30,7 +30,7 @@
   --border: rgba(244, 244, 240, 0.15);
   --border-strong: rgba(244, 244, 240, 0.30);
   --border-accent: rgba(212, 175, 55, 0.6);
-  --scrim: rgba(7, 15, 28, 0.76);
+  --scrim: rgba(7, 15, 28, 0.50);
 }
 
 @theme inline {
@@ -96,7 +96,7 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 40;
-  opacity: 0.055;
+  opacity: 0.038;
   background-repeat: repeat;
   background-size: 180px 180px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
@@ -104,7 +104,7 @@ body {
 
 /* Lighter grain on mobile devices to keep touch scrolling locked at 60fps */
 html[data-device='mobile'] .film-grain {
-  opacity: 0.035;
+  opacity: 0.025;
 }
 
 /* ─── Editorial Rules & Structural Typography ─── */

@@ -93,14 +93,14 @@ export default function BackgroundFX() {
           {theme === 'cyber' ? <CyberCodeBg /> : <MaritimeVideoBg />}
         </motion.div>
       </AnimatePresence>
-      {/* Balanced cinema vignette keeps text readable while letting vivid video colors shine */}
+      {/* Light cinema vignette keeps natural video clarity bright and vivid */}
       <div
         className="absolute inset-0"
         style={{
           background:
             theme === 'cyber'
-              ? 'rgba(4, 6, 14, 0.32)'
-              : 'linear-gradient(180deg, rgba(3, 12, 31, 0.44) 0%, rgba(3, 12, 31, 0.28) 50%, rgba(3, 12, 31, 0.48) 100%)',
+              ? 'rgba(4, 6, 14, 0.16)'
+              : 'linear-gradient(180deg, rgba(3, 12, 31, 0.18) 0%, rgba(3, 12, 31, 0.06) 50%, rgba(3, 12, 31, 0.20) 100%)',
         }}
       />
     </div>

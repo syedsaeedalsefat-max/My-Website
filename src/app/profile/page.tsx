@@ -65,27 +65,20 @@ export default function ProfilePage() {
 
       {/* 2-Column Editorial Magazine Spread */}
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-        {/* LEFT COLUMN: Large Portrait Plate + Credential Note */}
+        {/* LEFT COLUMN: Transparent Portrait + Credential Note */}
         <div className="lg:col-span-5">
-          <div className="border border-[var(--border)] bg-[#060F1D]">
-            <div className="h-px w-full bg-brass/60" aria-hidden="true" />
-            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#060F1D]">
-              <img
-                src={profile.profileImages[theme]}
-                alt={profile.name}
-                className="h-full w-full object-cover object-top contrast-[1.14] saturate-[0.82] brightness-[0.95]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4"
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(6, 15, 29, 0) 0%, #060F1D 100%)',
-                }}
-              />
-            </div>
+          <div className="border-b border-[var(--border)] pb-4">
+            <img
+              src={profile.profileImages[theme]}
+              alt={profile.name}
+              style={{
+                WebkitMaskImage: 'linear-gradient(to bottom, #000 84%, transparent 100%)',
+                maskImage: 'linear-gradient(to bottom, #000 84%, transparent 100%)',
+              }}
+              className="mx-auto block max-h-[520px] w-full object-contain contrast-[1.08]"
+            />
 
-            <div className="flex items-center justify-between border-t border-[var(--border)] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/60">
+            <div className="mt-3 flex items-center justify-between pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/65">
               <span>{profile.logos[theme].alt}</span>
               <span className="text-brass">Plate 02</span>
             </div>
