@@ -128,12 +128,26 @@ export default function ProfilePage() {
               {/* Thin gold/brass border between paragraphs */}
               <div className="my-7 h-px w-full bg-brass/40" aria-hidden="true" />
 
-              {/* Editorial Callout & Cross-Link */}
-              <div className="space-y-4">
+              {/* Editorial Callout, Affiliation Crest & Cross-Link */}
+              <div className="space-y-5">
                 <blockquote className="font-display text-lg font-medium leading-relaxed text-brass/95 sm:text-xl">
                   “{identities[theme].description}”
                 </blockquote>
-                <div className="pt-2 flex flex-wrap gap-6">
+
+                <div className="flex items-center gap-4 pt-1">
+                  <span className="inline-flex items-center border border-brass/50 bg-[#F4F4F0] px-3.5 py-2">
+                    <img
+                      src={profile.logos[theme].src}
+                      alt={profile.logos[theme].alt}
+                      className="h-8 w-auto object-contain sm:h-10"
+                    />
+                  </span>
+                  <span className="text-xs font-medium uppercase tracking-[0.14em] text-paper/70">
+                    {profile.logos[theme].alt}
+                  </span>
+                </div>
+
+                <div className="pt-1 flex flex-wrap gap-6">
                   <Link
                     to="/academics"
                     className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-paper/80 transition-colors hover:text-brass"

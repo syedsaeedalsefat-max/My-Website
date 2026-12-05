@@ -114,10 +114,10 @@ export default function HomePage() {
           <span className="mt-0.5 block font-semibold text-paper/90">Al Sefat</span>
         </motion.h1>
 
-        {/* Role Attribution + Institution Line */}
+        {/* Role Attribution + Institution Line + Crest Logo */}
         <motion.div
           variants={slowFade}
-          className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-l-2 border-brass/80 pl-4"
+          className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2.5 border-l-2 border-brass/80 pl-4"
         >
           <span className="font-display text-base font-semibold tracking-tight text-brass sm:text-lg">
             {profile.taglines[theme]}
@@ -125,9 +125,18 @@ export default function HomePage() {
           <span className="text-paper/35" aria-hidden="true">
             ·
           </span>
-          <span className="text-xs font-medium uppercase tracking-[0.14em] text-paper/80">
-            {profile.logos[theme].alt}
-          </span>
+          <div className="inline-flex items-center gap-2.5">
+            <span className="inline-flex items-center border border-brass/50 bg-[#F4F4F0] px-2.5 py-1">
+              <img
+                src={profile.logos[theme].src}
+                alt={profile.logos[theme].alt}
+                className="h-5 w-auto object-contain sm:h-6"
+              />
+            </span>
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-paper/85">
+              {profile.logos[theme].alt}
+            </span>
+          </div>
         </motion.div>
 
         {/* Minimalist 1px-bordered interactive text list */}
