@@ -135,13 +135,13 @@ export default function ProfilePage() {
                 </blockquote>
 
                 <div className="flex items-center gap-4 pt-1">
-                  <span className="inline-flex items-center border border-brass/60 bg-[#F4F4F0] px-4 py-2.5">
-                    <img
-                      src={profile.logos[theme].src}
-                      alt={profile.logos[theme].alt}
-                      className="h-10 w-auto shrink-0 object-contain sm:h-12"
-                    />
-                  </span>
+                  <img
+                    src={profile.logos[theme].src}
+                    alt={profile.logos[theme].alt}
+                    className={`h-11 w-auto shrink-0 object-contain sm:h-14 ${
+                      theme === 'maritime' ? 'brightness-125' : ''
+                    }`}
+                  />
                   <span className="text-xs font-medium uppercase tracking-[0.14em] text-paper/75">
                     {profile.logos[theme].alt}
                   </span>
