@@ -13,7 +13,7 @@ import {
 import { useDevice } from '../../utils/useDevice'
 
 export default function ProfilePage() {
-  const { theme } = useTheme()
+  const { theme, setTheme } = useTheme()
   const { isLowPower } = useDevice()
 
   const activeEducation = profileEducation[theme]
@@ -128,23 +128,41 @@ export default function ProfilePage() {
               {/* Thin gold/brass border between paragraphs */}
               <div className="my-7 h-px w-full bg-brass/40" aria-hidden="true" />
 
-              {/* Editorial Callout, Affiliation Crest & Cross-Link */}
+              {/* Editorial Callout, Dual Institutional Crests & Cross-Link */}
               <div className="space-y-5">
                 <blockquote className="font-display text-lg font-medium leading-relaxed text-brass/95 sm:text-xl">
                   “{identities[theme].description}”
                 </blockquote>
 
-                <div className="flex items-center gap-4 pt-1">
-                  <span className="inline-flex items-center border border-brass/50 bg-[#F4F4F0] px-3.5 py-2">
-                    <img
-                      src={profile.logos[theme].src}
-                      alt={profile.logos[theme].alt}
-                      className="h-8 w-auto object-contain sm:h-10"
-                    />
-                  </span>
-                  <span className="text-xs font-medium uppercase tracking-[0.14em] text-paper/70">
-                    {profile.logos[theme].alt}
-                  </span>
+                <div className="space-y-2 pt-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/55">
+                    Affiliations
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3.5">
+                    {(['maritime', 'cyber'] as const).map((modeKey) => {
+                      const isSelected = theme === modeKey
+                      return (
+                        <button
+                          key={modeKey}
+                          type="button"
+                          onClick={() => setTheme(modeKey)}
+                          aria-pressed={isSelected}
+                          title={`Switch to ${identities[modeKey].label} (${profile.logos[modeKey].alt})`}
+                          className={`inline-flex cursor-pointer items-center gap-2.5 bg-[#F4F4F0] px-3.5 py-2 transition-all duration-200 ${
+                            isSelected
+                              ? 'border-2 border-brass opacity-100'
+                              : 'border border-paper/30 opacity-80 hover:border-brass/70 hover:opacity-100'
+                          }`}
+                        >
+                          <img
+                            src={profile.logos[modeKey].src}
+                            alt={profile.logos[modeKey].alt}
+                            className="h-9 w-auto object-contain sm:h-11"
+                          />
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
 
                 <div className="pt-1 flex flex-wrap gap-6">
