@@ -98,7 +98,7 @@ export default function AcademicsPage() {
 
               {/* Inline Brutalist Archive Frame (Preserved Screenshot Preview) */}
               {isOpen && (
-                <div className="mt-6 border border-[var(--border)] bg-[#060F1D]">
+                <div className="mt-6 w-full border border-[var(--border)] bg-[#060F1D] md:ml-auto md:w-1/2">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-2.5">
                     <span className="truncate font-mono text-xs text-paper/75">
                       {item.displayUrl}
