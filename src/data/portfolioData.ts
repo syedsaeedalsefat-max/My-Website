@@ -74,43 +74,43 @@ export const academics: {
   displayUrl: string
   previewImage: string
 }[] = [
-  {
-    degree: 'Diploma in Nautical Science (OOW)',
-    institution: 'Akademi Laut Malaysia',
-    result: '',
-    years: '2025 – Present',
-    url: 'https://www.alam.edu.my',
-    displayUrl: 'www.alam.edu.my',
-    previewImage: '/images/site-alam.jpg',
-  },
-  {
-    degree: 'Professional Diploma in Cyber Security',
-    institution: 'Arena Web Security',
-    result: '',
-    years: '2026 – Present',
-    url: 'https://www.arenawebsecurity.edu.bd',
-    displayUrl: 'https://www.arenawebsecurity.edu.bd',
-    previewImage: '/images/site-aws.jpg',
-  },
-  {
-    degree: 'Higher Secondary Certificate (HSC)',
-    institution: 'Adamjee Cantonment College',
-    result: 'GPA 5.00',
-    years: '2024',
-    url: 'https://www.acc.edu.bd',
-    displayUrl: 'www.acc.edu.bd',
-    previewImage: '/images/site-acc.jpg',
-  },
-  {
-    degree: 'Secondary School Certificate (SSC)',
-    institution: 'Nirhor Cantonment Public School & College',
-    result: 'GPA 5.00',
-    years: '2022',
-    url: 'https://www.ncpsc.edu.bd',
-    displayUrl: 'www.ncpsc.edu.bd',
-    previewImage: '/images/site-ncpsc.jpg',
-  },
-]
+    {
+      degree: 'Diploma in Nautical Science (OOW)',
+      institution: 'Akademi Laut Malaysia',
+      result: '',
+      years: '2025 – Present',
+      url: 'https://www.alam.edu.my',
+      displayUrl: 'www.alam.edu.my',
+      previewImage: '/images/site-alam.jpg',
+    },
+    {
+      degree: 'Professional Diploma in Cyber Security',
+      institution: 'Arena Web Security',
+      result: '',
+      years: '2026 – Present',
+      url: 'https://www.arenawebsecurity.edu.bd',
+      displayUrl: 'https://www.arenawebsecurity.edu.bd',
+      previewImage: '/images/site-aws.jpg',
+    },
+    {
+      degree: 'Higher Secondary Certificate (HSC)',
+      institution: 'Adamjee Cantonment College',
+      result: 'GPA 5.00',
+      years: '2024',
+      url: 'https://www.acc.edu.bd',
+      displayUrl: 'www.acc.edu.bd',
+      previewImage: '/images/site-acc.jpg',
+    },
+    {
+      degree: 'Secondary School Certificate (SSC)',
+      institution: 'Nirhor Cantonment Public School & College',
+      result: 'GPA 5.00',
+      years: '2022',
+      url: 'https://www.ncpsc.edu.bd',
+      displayUrl: 'www.ncpsc.edu.bd',
+      previewImage: '/images/site-ncpsc.jpg',
+    },
+  ]
 
 // Skills are hidden until you fill these in.
 export const skills = {
@@ -164,40 +164,40 @@ export const gallery: {
   /** hidden when Cyber Security mode is active */
   maritimeOnly?: boolean
 }[] = [
-  {
-    src: '/images/gallery/polaris-visit.jpg',
-    title: 'Ship Visit – MV POLARIS',
-    maritimeOnly: true,
-    caption: 'Onboard familiarisation during an official ship visit to MV POLARIS.',
-  },
-  {
-    src: '/images/gallery/firefighting.jpg',
-    title: 'Firefighting Training',
-    maritimeOnly: true,
-    caption: 'Practical firefighting and breathing apparatus training at the Akademi Laut Malaysia Smoke House.',
-  },
-  {
-    src: '/images/gallery/semester-end.jpg',
-    title: 'End of 2nd Semester',
-    maritimeOnly: true,
-    caption: 'Cadet cohort photograph at Akademi Laut Malaysia marking the completion of the second semester.',
-  },
-  {
-    src: '/images/gallery/hsc-farewell.jpg',
-    title: 'Goodbye Adamjee',
-    caption: 'Batch photograph at Adamjee Cantonment College upon completion of the Higher Secondary Certificate.',
-  },
-  {
-    src: '/images/gallery/band-commander.jpg',
-    title: 'Band Commander',
-    caption: 'Led the school band as Band Commander at Nirjhor Cantonment Public School & College.',
-  },
-  {
-    src: '/images/gallery/house-flag-holder.jpg',
-    title: 'House Flag Holder',
-    caption: 'Serving as House Flag Holder in the 2019 Annual Sports Parade.',
-  },
-]
+    {
+      src: '/images/gallery/polaris-visit.jpg',
+      title: 'Ship Visit – MV POLARIS',
+      maritimeOnly: true,
+      caption: 'Onboard familiarisation during an official ship visit to MV POLARIS.',
+    },
+    {
+      src: '/images/gallery/firefighting.jpg',
+      title: 'Firefighting Training',
+      maritimeOnly: true,
+      caption: 'Practical firefighting and breathing apparatus training at the Akademi Laut Malaysia Smoke House.',
+    },
+    {
+      src: '/images/gallery/semester-end.jpg',
+      title: 'End of 2nd Semester',
+      maritimeOnly: true,
+      caption: 'Cadet cohort photograph at Akademi Laut Malaysia marking the completion of the second semester.',
+    },
+    {
+      src: '/images/gallery/hsc-farewell.jpg',
+      title: 'Goodbye Adamjee',
+      caption: 'Batch photograph at Adamjee Cantonment College upon completion of the Higher Secondary Certificate.',
+    },
+    {
+      src: '/images/gallery/band-commander.jpg',
+      title: 'Band Commander',
+      caption: 'Led the school band as Band Commander at Nirjhor Cantonment Public School & College.',
+    },
+    {
+      src: '/images/gallery/house-flag-holder.jpg',
+      title: 'House Flag Holder',
+      caption: 'Serving as House Flag Holder in the 2019 Annual Sports Parade.',
+    },
+  ]
 
 export interface CertificationItem {
   id: string

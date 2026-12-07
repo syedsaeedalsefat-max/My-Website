@@ -103,7 +103,7 @@ export default function CertificationPage() {
       </header>
 
       {/* Executive Summary Ledger & Interactive Filter Strip */}
-      <div className="grid grid-cols-1 divide-y divide-[var(--border)] border border-[var(--border)] bg-[#060F1D]/85 md:grid-cols-12 md:divide-x md:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-[var(--border)] border border-[var(--border)] bg-[#060F1D]/20 backdrop-blur-[2px] md:grid-cols-12 md:divide-x md:divide-y-0">
         <div className="flex items-center justify-between gap-4 px-5 py-4 md:col-span-3 md:flex-col md:items-start md:justify-center md:gap-1">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/45">
             Registry Total
@@ -153,43 +153,41 @@ export default function CertificationPage() {
 
       {/* ── FEATURED CPD ACCREDITATION SPREAD ── */}
       {featuredCpd && (
-        <article className="group border border-brass/50 bg-[#060F1D]/90">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left 7 cols: Archival Mat Frame */}
+        <article className="group border border-brass/50 bg-[#060F1D]/15 p-4 backdrop-blur-[2px] sm:p-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            {/* Left 7 cols: Flush unpadded Certificate so background video remains unobstructed */}
             <button
               type="button"
               onClick={() => setActiveId(featuredCpd.id)}
               aria-label={`Inspect ${featuredCpd.title}`}
-              className={`relative block w-full cursor-pointer overflow-hidden border-b border-[var(--border)] bg-[#040914] p-3 text-left sm:p-5 lg:col-span-7 lg:border-b-0 lg:border-r ${
-                canHover ? 'group-hover:border-brass/60' : ''
+              className={`relative block w-full cursor-pointer overflow-hidden border border-[var(--border)] text-left transition-colors duration-300 lg:col-span-7 ${
+                canHover ? 'group-hover:border-brass/70' : ''
               }`}
             >
-              <div className="relative aspect-[1.48/1] w-full overflow-hidden border border-[var(--border)] bg-[#F7F7F4] p-1.5">
-                <img
-                  src={featuredCpd.src}
-                  alt={featuredCpd.title}
-                  loading="lazy"
-                  className={`h-full w-full object-contain transition-transform duration-500 ease-out ${
-                    canHover ? 'group-hover:scale-[1.015]' : 'active:scale-[0.99]'
-                  }`}
-                />
+              <img
+                src={featuredCpd.src}
+                alt={featuredCpd.title}
+                loading="lazy"
+                className={`block h-auto w-full transition-transform duration-500 ease-out ${
+                  canHover ? 'group-hover:scale-[1.015]' : 'active:scale-[0.99]'
+                }`}
+              />
 
-                {canHover && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#040914]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  >
-                    <span className="inline-flex items-center gap-2 border border-brass bg-[#0A192F]/95 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
-                      <Expand size={13} />
-                      Inspect Certificate
-                    </span>
-                  </div>
-                )}
-              </div>
+              {canHover && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#040914]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                >
+                  <span className="inline-flex items-center gap-2 border border-brass bg-[#0A192F]/95 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
+                    <Expand size={13} />
+                    Inspect Certificate
+                  </span>
+                </div>
+              )}
             </button>
 
             {/* Right 5 cols: Executive Dossier */}
-            <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-5">
+            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-brass">
@@ -278,7 +276,7 @@ export default function CertificationPage() {
               return (
                 <article
                   key={cert.id}
-                  className={`group flex flex-col justify-between border border-[var(--border)] bg-[#060F1D]/85 transition-colors duration-300 ${
+                  className={`group flex flex-col justify-between border border-[var(--border)] bg-[#060F1D]/20 backdrop-blur-[2px] transition-colors duration-300 ${
                     canHover ? 'hover:border-brass/65' : ''
                   }`}
                 >
@@ -293,35 +291,33 @@ export default function CertificationPage() {
                       </span>
                     </div>
 
-                    {/* Crisp Archival Certificate Mat */}
+                    {/* Flush Unpadded Certificate Frame */}
                     <button
                       type="button"
                       onClick={() => setActiveId(cert.id)}
                       aria-label={`Inspect ${cert.title}`}
-                      className="relative block w-full cursor-pointer border-b border-[var(--border)] bg-[#040914] p-2.5 text-left"
+                      className="relative block aspect-[1.45/1] w-full cursor-pointer overflow-hidden border-b border-[var(--border)] text-left"
                     >
-                      <div className="relative aspect-[1.45/1] w-full overflow-hidden border border-[var(--border)] bg-[#F7F7F4] p-1">
-                        <img
-                          src={cert.src}
-                          alt={cert.title}
-                          loading="lazy"
-                          className={`h-full w-full object-contain transition-transform duration-500 ease-out ${
-                            canHover ? 'group-hover:scale-[1.02]' : 'active:scale-[0.99]'
-                          }`}
-                        />
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        loading="lazy"
+                        className={`h-full w-full object-contain transition-transform duration-500 ease-out ${
+                          canHover ? 'group-hover:scale-[1.02]' : 'active:scale-[0.99]'
+                        }`}
+                      />
 
-                        {canHover && (
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#040914]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                          >
-                            <span className="inline-flex items-center gap-1.5 border border-brass bg-[#0A192F]/95 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-brass">
-                              <Expand size={12} />
-                              Inspect
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                      {canHover && (
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#040914]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        >
+                          <span className="inline-flex items-center gap-1.5 border border-brass bg-[#0A192F]/95 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-brass">
+                            <Expand size={12} />
+                            Inspect
+                          </span>
+                        </div>
+                      )}
                     </button>
 
                     {/* Title & Suitable Caption */}
