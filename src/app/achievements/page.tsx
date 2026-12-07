@@ -32,14 +32,14 @@ export default function AchievementsPage() {
       {/* Editorial Header */}
       <header className="border-b border-brass/50 pb-8">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">
-          03 // Honours &amp; Leadership
+          03 // Martial Art &amp; Honours
         </p>
         <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-5xl lg:text-6xl">
-            Achievements
+            Martial Art
           </h1>
           <p className="max-w-sm text-sm leading-relaxed text-paper/65">
-            National athletic distinction, leadership appointments, and formal milestones.
+            National martial art distinction, championship honours, and cadet leadership.
           </p>
         </div>
       </header>
@@ -251,7 +251,7 @@ export default function AchievementsPage() {
             >
               <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass">
-                  Achievement Plate
+                  Martial Art Plate
                 </span>
                 <button
                   type="button"

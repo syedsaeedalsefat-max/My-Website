@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './layout'
 import HomePage from './app/page'
 import ProfilePage from './app/profile/page'
@@ -13,7 +13,8 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/martial-art" element={<AchievementsPage />} />
+        <Route path="/achievements" element={<Navigate to="/martial-art" replace />} />
         <Route path="/academics" element={<AcademicsPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/contact" element={<ContactPage />} />

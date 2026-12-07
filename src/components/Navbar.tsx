@@ -13,7 +13,7 @@ export interface EditorialRoute {
 const BASE_ROUTES = [
   { path: '/', label: 'Overview' },
   { path: '/profile', label: 'Profile' },
-  ...(achievements.length ? [{ path: '/achievements', label: 'Achievements' }] : []),
+  ...(achievements.length ? [{ path: '/martial-art', label: 'Martial Art' }] : []),
   { path: '/academics', label: 'Academics' },
   { path: '/gallery', label: 'Gallery' },
   { path: '/contact', label: 'Contact' },

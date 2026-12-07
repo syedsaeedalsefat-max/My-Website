@@ -62,11 +62,11 @@ export default function HomePage() {
     ...(achievements.length
       ? [
           {
-            key: 'achievements',
+            key: 'martial-art',
             index: '03',
-            label: 'Achievements',
+            label: 'Martial Art',
             meta: `${achievements[0].title} · ${achievements[0].year}`,
-            to: '/achievements',
+            to: '/martial-art',
           },
         ]
       : []),

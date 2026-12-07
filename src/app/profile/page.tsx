@@ -167,10 +167,10 @@ export default function ProfilePage() {
                     <ArrowRight size={13} className="text-brass" />
                   </Link>
                   <Link
-                    to="/achievements"
+                    to="/martial-art"
                     className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-paper/80 transition-colors hover:text-brass"
                   >
-                    <span>Milestones</span>
+                    <span>Martial Art</span>
                     <ArrowRight size={13} className="text-brass" />
                   </Link>
                 </div>

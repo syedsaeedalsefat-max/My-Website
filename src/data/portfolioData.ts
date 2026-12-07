@@ -224,7 +224,7 @@ export const stats = [
 export const navLinks = [
   { id: 'about', label: 'Profile' },
   { id: 'skills', label: 'Skills' },
-  { id: 'achievements', label: 'Achievements' },
+  { id: 'martial-art', label: 'Martial Art' },
   { id: 'academics', label: 'Academics' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'extra', label: 'Activities' },
