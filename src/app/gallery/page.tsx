@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, Expand } from 'lucide-react'
@@ -79,10 +79,11 @@ function getMasonrySlot(
 
 export default function GalleryPage() {
   const { theme } = useTheme()
-  const { isLowPower } = useDevice()
+  const { isLowPower, canHover, isMobile } = useDevice()
   // Preserve condition: Maritime-only photos hidden in Cyber mode
   const photos = allPhotos.filter((g) => !(theme === 'cyber' && g.maritimeOnly))
   const [activeIdx, setActiveIdx] = useState<number | null>(null)
+  const touchStartX = useRef<number | null>(null)
 
   useEffect(() => {
     setActiveIdx(null)
@@ -146,47 +147,67 @@ export default function GalleryPage() {
                   type="button"
                   onClick={() => setActiveIdx(idx)}
                   aria-label={`Inspect ${photo.title}`}
-                  className={`relative block w-full cursor-pointer overflow-hidden border border-[var(--border)] bg-[#060F1D] text-left transition-colors duration-300 group-hover:border-brass/70 ${slot.aspectClass}`}
+                  className={`relative block w-full cursor-pointer overflow-hidden border border-[var(--border)] bg-[#060F1D] text-left transition-colors duration-300 ${
+                    canHover ? 'group-hover:border-brass/70' : 'active:border-brass/70'
+                  } ${slot.aspectClass}`}
                 >
                   <img
                     src={photo.src}
                     alt={photo.title}
                     loading="lazy"
-                    className="h-full w-full object-cover object-center transition-all duration-500 ease-out group-hover:scale-[1.025] group-hover:brightness-[0.36]"
+                    className={`h-full w-full object-cover object-center transition-all duration-500 ease-out ${
+                      canHover
+                        ? 'group-hover:scale-[1.025] group-hover:brightness-[0.36]'
+                        : 'active:scale-[0.99]'
+                    }`}
                   />
 
-                  {/* Dark veil on hover revealing brass-gold caption */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[#060F1D]/65 opacity-0 transition-opacity duration-300 md:group-hover:opacity-100"
-                  />
+                  {/* Dark veil on hover revealing brass-gold caption (pointer/hover devices only) */}
+                  {canHover && (
+                    <>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[#060F1D]/65 opacity-0 transition-opacity duration-300 md:group-hover:opacity-100"
+                      />
 
-                  <div className="pointer-events-none absolute inset-0 hidden flex-col justify-between p-6 opacity-0 transition-opacity duration-300 md:flex md:group-hover:opacity-100 lg:p-8">
-                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
-                      <span>{slot.plateLabel}</span>
-                      <span className="border border-brass/50 bg-[#0A192F]/80 p-1.5">
-                        <Expand size={12} />
-                      </span>
-                    </div>
+                      <div className="pointer-events-none absolute inset-0 hidden flex-col justify-between p-6 opacity-0 transition-opacity duration-300 md:flex md:group-hover:opacity-100 lg:p-8">
+                        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
+                          <span>{slot.plateLabel}</span>
+                          <span className="border border-brass/50 bg-[#0A192F]/80 p-1.5">
+                            <Expand size={12} />
+                          </span>
+                        </div>
 
-                    <div className="border-t border-brass/45 pt-4">
-                      <h2 className="font-serif text-2xl font-medium text-brass lg:text-3xl">
-                        {photo.title}
-                      </h2>
-                      <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-brass/90">
-                        {photo.caption}
-                      </p>
-                    </div>
-                  </div>
+                        <div className="border-t border-brass/45 pt-4">
+                          <h2 className="font-serif text-2xl font-medium text-brass lg:text-3xl">
+                            {photo.title}
+                          </h2>
+                          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-brass/90">
+                            {photo.caption}
+                          </p>
+                        </div>
+                      </div>
+                    </>
+                  )}
                 </button>
 
                 {/* Clean hairline museum label visible at rest */}
                 <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-2.5">
                   <div className="min-w-0">
-                    <h2 className="truncate font-serif text-base font-medium text-paper transition-colors group-hover:text-brass sm:text-lg">
+                    <h2
+                      className={`truncate font-serif text-base font-medium text-paper transition-colors sm:text-lg ${
+                        canHover ? 'group-hover:text-brass' : ''
+                      }`}
+                    >
                       {photo.title}
                     </h2>
-                    <p className="mt-0.5 text-xs text-paper/60 md:hidden">{photo.caption}</p>
+                    <p
+                      className={`mt-0.5 text-xs text-paper/65 ${
+                        canHover ? 'md:hidden' : ''
+                      }`}
+                    >
+                      {photo.caption}
+                    </p>
                   </div>
                   <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-brass/80">
                     Plate {String(idx + 1).padStart(2, '0')}
@@ -232,14 +253,30 @@ export default function GalleryPage() {
                 </button>
               </div>
 
-              <div className="relative flex items-center justify-center bg-[#040914] p-3 sm:p-6">
+              <div
+                className="relative flex touch-pan-y items-center justify-center bg-[#040914] p-3 sm:p-6"
+                onTouchStart={(e) => {
+                  touchStartX.current = e.touches[0]?.clientX ?? null
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartX.current === null || photos.length <= 1) return
+                  const endX = e.changedTouches[0]?.clientX
+                  const startX = touchStartX.current
+                  touchStartX.current = null
+                  if (typeof endX !== 'number') return
+                  const dx = endX - startX
+                  if (Math.abs(dx) > 40) {
+                    stepPhoto(dx < 0 ? activeIdx + 1 : activeIdx - 1)
+                  }
+                }}
+              >
                 <img
                   src={current.src}
                   alt={current.title}
-                  className="max-h-[62vh] w-auto max-w-full object-contain"
+                  className="max-h-[60vh] w-auto max-w-full object-contain sm:max-h-[64vh]"
                 />
 
-                {photos.length > 1 && (
+                {photos.length > 1 && canHover && !isMobile && (
                   <>
                     <button
                       type="button"
@@ -261,9 +298,37 @@ export default function GalleryPage() {
                 )}
               </div>
 
-              <div className="border-t border-[var(--border)] px-6 py-4">
-                <h3 className="font-serif text-2xl text-brass">{current.title}</h3>
-                <p className="mt-1 text-sm text-paper/75">{current.caption}</p>
+              <div className="flex flex-col gap-4 border-t border-[var(--border)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div className="min-w-0">
+                  <h3 className="font-serif text-xl text-brass sm:text-2xl">{current.title}</h3>
+                  <p className="mt-1 text-sm text-paper/75">{current.caption}</p>
+                </div>
+
+                {photos.length > 1 && (!canHover || isMobile) && (
+                  <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--border)] pt-3 sm:border-t-0 sm:pt-0">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55">
+                      Swipe or tap
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => stepPhoto(activeIdx - 1)}
+                        aria-label="Previous plate"
+                        className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border border-[var(--border)] bg-[#0A192F] text-paper transition-colors active:border-brass active:text-brass"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => stepPhoto(activeIdx + 1)}
+                        aria-label="Next plate"
+                        className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center border border-[var(--border)] bg-[#0A192F] text-paper transition-colors active:border-brass active:text-brass"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
@@ -30,6 +30,20 @@ export default function Navbar() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
 
+  // Automatically close drawer on route change or Escape key
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
+
   return (
     <header
       className="sticky top-0 z-30 border-b border-[var(--border)] text-paper transition-colors duration-300"
@@ -38,7 +52,7 @@ export default function Navbar() {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-stretch">
         {/* Left Masthead Cell — aligned cleanly to layout left edge */}
         <div
-          className={`col-span-6 flex min-h-[70px] items-center justify-between px-5 py-2.5 sm:min-h-[84px] sm:py-3 lg:col-span-3 lg:px-8 ${
+          className={`col-span-5 flex min-h-[64px] items-center justify-between px-4 py-2 sm:col-span-6 sm:min-h-[84px] sm:px-5 sm:py-3 lg:col-span-3 lg:px-8 ${
             isHome ? '' : 'lg:border-r lg:border-[var(--border)]'
           }`}
         >
@@ -46,18 +60,18 @@ export default function Navbar() {
             to="/"
             onClick={() => setMobileOpen(false)}
             aria-label={`${profile.name} — Home`}
-            className="group ml-2 inline-flex items-center focus-visible:outline-brass sm:ml-4"
+            className="group ml-1 inline-flex items-center focus-visible:outline-brass sm:ml-4"
           >
             <img
               src="/images/signature.png"
               alt={profile.name}
-              className="h-9 w-auto shrink-0 -rotate-[20deg] object-contain transition-opacity duration-200 group-hover:opacity-80 sm:h-[52px]"
+              className="h-8 w-auto shrink-0 -rotate-[20deg] object-contain transition-opacity duration-200 group-hover:opacity-80 sm:h-[52px]"
             />
           </Link>
         </div>
 
         {/* Right Editorial Nav + Mode Switcher Cell */}
-        <div className="col-span-6 flex items-center justify-end gap-6 px-5 py-3 sm:py-3.5 lg:col-span-9 lg:justify-between lg:px-12">
+        <div className="col-span-7 flex items-center justify-end gap-3 px-4 py-2.5 sm:col-span-6 sm:gap-6 sm:px-5 sm:py-3.5 lg:col-span-9 lg:justify-between lg:px-12">
           {/* Desktop Multi-Page Links with Clear Active State */}
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-7">
@@ -82,7 +96,7 @@ export default function Navbar() {
           </nav>
 
           {/* Sleek Typographic Mode Toggle ('Navy / Cyber') + Mobile Menu Button */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3 sm:gap-5">
             <div
               role="group"
               aria-label="Theme mode toggle"

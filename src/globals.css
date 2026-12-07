@@ -105,6 +105,7 @@ h4 {
   pointer-events: none;
   z-index: 40;
   opacity: 0.038;
+  transform: translateZ(0);
   background-repeat: repeat;
   background-size: 180px 180px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
@@ -112,7 +113,7 @@ h4 {
 
 /* Lighter grain on mobile devices to keep touch scrolling locked at 60fps */
 html[data-device='mobile'] .film-grain {
-  opacity: 0.025;
+  opacity: 0.024;
 }
 
 /* ─── Editorial Rules & Structural Typography ─── */
@@ -150,13 +151,19 @@ html[data-device='mobile'] .film-grain {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.editorial-link:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .editorial-link:hover {
+    color: var(--accent);
+  }
+
+  .editorial-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 
-.editorial-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.editorial-link:active {
+  color: var(--accent);
 }
 
 /* ─── Subdued Custom Scrollbar ─── */
@@ -178,16 +185,16 @@ html[data-device='mobile'] .film-grain {
   background: rgba(212, 175, 55, 0.65);
 }
 
-/* ─── Restrained Editorial Music Control (no pill/glassmorphism/glow) ─── */
+/* ─── Restrained Editorial Music Control (safe-area aware, hover-guarded) ─── */
 .music-btn {
   position: fixed;
-  bottom: 1.25rem;
-  right: 1.25rem;
-  z-index: 50;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  z-index: 45;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 8px 13px;
   border: 1px solid var(--border-accent);
   background-color: var(--bg);
   color: var(--accent);
@@ -200,7 +207,15 @@ html[data-device='mobile'] .film-grain {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.music-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .music-btn:hover {
+    background-color: var(--accent);
+    color: #0A192F;
+    border-color: var(--accent);
+  }
+}
+
+.music-btn:active {
   background-color: var(--accent);
   color: #0A192F;
   border-color: var(--accent);

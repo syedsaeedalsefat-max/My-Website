@@ -41,8 +41,8 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Right Asymmetrical Editorial Footer Grid */}
-        <div className="grid gap-10 px-5 py-8 sm:grid-cols-12 lg:col-span-9 lg:px-12 lg:py-10">
+        {/* Right Asymmetrical Editorial Footer Grid (extra bottom clearance on mobile for fixed audio button) */}
+        <div className="grid gap-10 px-5 pb-16 pt-8 sm:grid-cols-12 sm:py-8 lg:col-span-9 lg:px-12 lg:py-10">
           {/* Affiliation Column */}
           <div className="sm:col-span-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">

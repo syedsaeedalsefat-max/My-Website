@@ -168,11 +168,12 @@ export default function ContactPage() {
                 id="contact-name"
                 name="name"
                 type="text"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Capt. / Engr. / Your Name"
-                className="mt-1 w-full appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
+                className="mt-1 w-full scroll-mt-24 appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
               />
             </div>
 
@@ -187,11 +188,13 @@ export default function ContactPage() {
                 id="contact-email"
                 name="email"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
                 required
                 value={senderEmail}
                 onChange={(e) => setSenderEmail(e.target.value)}
                 placeholder="name@domain.com"
-                className="mt-1 w-full appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
+                className="mt-1 w-full scroll-mt-24 appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
               />
             </div>
 
@@ -209,7 +212,7 @@ export default function ContactPage() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Maritime operations, security inquiry, collaboration"
-                className="mt-1 w-full appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
+                className="mt-1 w-full scroll-mt-24 appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
               />
             </div>
 
@@ -228,7 +231,7 @@ export default function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write your message here..."
-                className="mt-1 w-full resize-none appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
+                className="mt-1 w-full scroll-mt-24 resize-none appearance-none rounded-none border-0 border-b border-paper/40 bg-transparent px-0 py-2.5 text-base text-paper placeholder:text-paper/40 focus:border-brass focus:outline-none transition-colors"
               />
             </div>
 

@@ -6,6 +6,7 @@ import Navbar, { EDITORIAL_ROUTES } from './components/Navbar'
 import Footer from './components/Footer'
 import { useTheme } from './context/ThemeContext'
 import { identities, profile } from './data/portfolioData'
+import { useDevice } from './utils/useDevice'
 
 interface LayoutProps {
   children?: ReactNode
@@ -14,6 +15,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const { theme } = useTheme()
   const { pathname } = useLocation()
+  const { isMobile, isPortrait } = useDevice()
   const isHome = pathname === '/'
 
   useEffect(() => {
@@ -25,11 +27,15 @@ export default function Layout({ children }: LayoutProps) {
       r.path === '/' ? pathname === '/' : pathname.startsWith(r.path),
     ) ?? EDITORIAL_ROUTES[0]
 
-  // On Home, keep center/right crystal clear so background video & cyber canvas shine unobstructed
+  // Adapt atmospheric scrim orientation to device: bottom-weighted on portrait phones, left-only on laptops
   const scrimStyle = isHome
-    ? theme === 'cyber'
-      ? 'linear-gradient(90deg, rgba(7, 15, 28, 0.84) 0%, rgba(7, 15, 28, 0.46) 38%, rgba(7, 15, 28, 0) 64%)'
-      : 'linear-gradient(90deg, rgba(10, 25, 47, 0.68) 0%, rgba(10, 25, 47, 0.30) 36%, rgba(10, 25, 47, 0) 60%)'
+    ? isMobile || isPortrait
+      ? theme === 'cyber'
+        ? 'linear-gradient(180deg, rgba(7, 15, 28, 0.16) 0%, rgba(7, 15, 28, 0.56) 44%, rgba(7, 15, 28, 0.86) 100%)'
+        : 'linear-gradient(180deg, rgba(10, 25, 47, 0.12) 0%, rgba(10, 25, 47, 0.44) 44%, rgba(10, 25, 47, 0.78) 100%)'
+      : theme === 'cyber'
+        ? 'linear-gradient(90deg, rgba(7, 15, 28, 0.84) 0%, rgba(7, 15, 28, 0.46) 38%, rgba(7, 15, 28, 0) 64%)'
+        : 'linear-gradient(90deg, rgba(10, 25, 47, 0.68) 0%, rgba(10, 25, 47, 0.30) 36%, rgba(10, 25, 47, 0) 60%)'
     : undefined
 
   return (
