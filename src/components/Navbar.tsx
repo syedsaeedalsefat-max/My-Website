@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
-import { achievements } from '../data/portfolioData'
+import { achievements, profile } from '../data/portfolioData'
 
 export interface EditorialRoute {
   index: string
@@ -38,23 +38,26 @@ export default function Navbar() {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-stretch">
         {/* Left Masthead Cell — aligned cleanly to layout left edge */}
         <div
-          className={`col-span-7 flex items-center justify-between px-5 py-4 sm:col-span-6 lg:col-span-3 lg:px-8 ${
+          className={`col-span-6 flex items-center justify-between px-5 py-2.5 sm:py-3 lg:col-span-3 lg:px-8 ${
             isHome ? '' : 'lg:border-r lg:border-[var(--border)]'
           }`}
         >
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
+            aria-label={`${profile.name} — Home`}
             className="group inline-flex items-center focus-visible:outline-brass"
           >
-            <span className="font-display text-base font-bold uppercase tracking-[0.16em] text-paper transition-colors group-hover:text-brass sm:text-lg">
-              SS. SEFAT
-            </span>
+            <img
+              src="/images/signature.png"
+              alt={profile.name}
+              className="h-9 w-auto shrink-0 object-contain transition-opacity duration-200 group-hover:opacity-80 sm:h-11"
+            />
           </Link>
         </div>
 
         {/* Right Editorial Nav + Mode Switcher Cell */}
-        <div className="col-span-5 flex items-center justify-end gap-6 px-5 py-4 sm:col-span-6 lg:col-span-9 lg:justify-between lg:px-12">
+        <div className="col-span-6 flex items-center justify-end gap-6 px-5 py-3 sm:py-3.5 lg:col-span-9 lg:justify-between lg:px-12">
           {/* Desktop Multi-Page Links with Clear Active State */}
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-7">
