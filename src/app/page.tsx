@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion, type Variants } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
-import { profile, identities, achievements } from '../data/portfolioData'
+import { profile, identities, achievements, certifications } from '../data/portfolioData'
 import { useDevice } from '../utils/useDevice'
 
 interface NavListItem {
@@ -77,9 +77,22 @@ export default function HomePage() {
       meta: 'SSC · HSC · Diploma',
       to: '/academics',
     },
+    ...(certifications.length
+      ? [
+          {
+            key: 'certification',
+            index: achievements.length ? '05' : '04',
+            label: 'Certification',
+            meta: `Alison CPD · MuktoPaath (${certifications.length})`,
+            to: '/certification',
+          },
+        ]
+      : []),
     {
       key: 'contact',
-      index: achievements.length ? '05' : '04',
+      index: String(
+        3 + (achievements.length ? 1 : 0) + (certifications.length ? 1 : 0),
+      ).padStart(2, '0'),
       label: 'Contact',
       meta: 'Direct Dispatch',
       to: '/contact',

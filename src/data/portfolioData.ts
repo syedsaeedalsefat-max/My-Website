@@ -212,6 +212,74 @@ export const gallery: {
   },
 ]
 
+export interface CertificationItem {
+  id: string
+  src: string
+  title: string
+  issuer: string
+  platform: string
+  track: 'cpd' | 'coursework'
+  category: string
+  date?: string
+  credentialId?: string
+  caption: string
+  highlights: string[]
+}
+
+export const certifications: CertificationItem[] = [
+  {
+    id: 'alison-mental-health',
+    src: '/images/certifications/alison-mental-health.jpg',
+    title: 'Mental Health Studies — Understanding Behaviour, Burnout and Depression',
+    issuer: 'Alison · CPD Certified',
+    platform: 'The CPD Certification Service',
+    track: 'cpd',
+    category: 'Wellbeing & Resilience',
+    date: '30 April 2025',
+    caption:
+      'CPD-certified programme covering stress recognition, burnout prevention, behavioural patterns, and mental resilience across demanding maritime and technical environments.',
+    highlights: ['CPD Certified Award', 'Burnout & Stress Prevention', 'Awarded 30 April 2025'],
+  },
+  {
+    id: 'personal-leadership',
+    src: '/images/certifications/personal-leadership.jpg',
+    title: 'Personal Leadership',
+    issuer: 'Robi 10 Minute School',
+    platform: 'MuktoPaath · a2i (ICT Division)',
+    track: 'coursework',
+    category: 'Leadership Discipline',
+    credentialId: 'MC-H2767894B2919348G198S',
+    caption:
+      'Structured coursework on self-direction, command responsibility, ethical decision clarity, and guiding teams under operational pressure.',
+    highlights: ['Certificate of Participation', 'a2i / ICT Division · MuktoPaath'],
+  },
+  {
+    id: 'public-speaking',
+    src: '/images/certifications/public-speaking.jpg',
+    title: 'Public Speaking Fundamentals',
+    issuer: 'Robi 10 Minute School',
+    platform: 'MuktoPaath · a2i (ICT Division)',
+    track: 'coursework',
+    category: 'Communication & Rhetoric',
+    credentialId: 'MC-S2767894P2918214K204N',
+    caption:
+      'Foundational training in persuasive speech architecture, vocal command, stage composure, and clear executive briefing.',
+    highlights: ['Certificate of Participation', 'a2i / ICT Division · MuktoPaath'],
+  },
+  {
+    id: 'interview-skills',
+    src: '/images/certifications/interview-skills.jpg',
+    title: 'Interview Skills',
+    issuer: 'Robi 10 Minute School',
+    platform: 'MuktoPaath · a2i (ICT Division)',
+    track: 'coursework',
+    category: 'Professional Readiness',
+    caption:
+      'Executive preparation for formal assessment boards, concise competency articulation, and composed candidate presentation.',
+    highlights: ['Certificate of Participation', 'a2i / ICT Division · MuktoPaath'],
+  },
+]
+
 export const extraCurricular: { title: string; description: string }[] = []
 
 // HUD stats shown in the hero
@@ -226,6 +294,7 @@ export const navLinks = [
   { id: 'skills', label: 'Skills' },
   { id: 'martial-art', label: 'Martial Art' },
   { id: 'academics', label: 'Academics' },
+  { id: 'certification', label: 'Certification' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'extra', label: 'Activities' },
   { id: 'contact', label: 'Contact' },

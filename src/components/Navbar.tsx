@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
-import { achievements, profile } from '../data/portfolioData'
+import { achievements, certifications, profile } from '../data/portfolioData'
 
 export interface EditorialRoute {
   index: string
@@ -15,6 +15,7 @@ const BASE_ROUTES = [
   { path: '/profile', label: 'Profile' },
   ...(achievements.length ? [{ path: '/martial-art', label: 'Martial Art' }] : []),
   { path: '/academics', label: 'Academics' },
+  ...(certifications.length ? [{ path: '/certification', label: 'Certification' }] : []),
   { path: '/gallery', label: 'Gallery' },
   { path: '/contact', label: 'Contact' },
 ]
@@ -74,14 +75,14 @@ export default function Navbar() {
         <div className="col-span-7 flex items-center justify-end gap-3 px-4 py-2.5 sm:col-span-6 sm:gap-6 sm:px-5 sm:py-3.5 lg:col-span-9 lg:justify-between lg:px-12">
           {/* Desktop Multi-Page Links with Clear Active State */}
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-4 xl:gap-6">
               {EDITORIAL_ROUTES.map((item) => (
                 <li key={item.path}>
                   <NavLink
                     to={item.path}
                     end={item.path === '/'}
                     className={({ isActive }) =>
-                      `inline-block border-b pb-1 text-xs uppercase tracking-[0.16em] transition-colors duration-200 ${
+                      `inline-block whitespace-nowrap border-b pb-1 text-xs uppercase tracking-[0.14em] transition-colors duration-200 ${
                         isActive
                           ? 'border-brass font-semibold text-brass'
                           : 'border-transparent font-medium text-paper/65 hover:border-paper/30 hover:text-paper'

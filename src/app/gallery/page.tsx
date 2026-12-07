@@ -153,7 +153,7 @@ export default function GalleryPage() {
       {/* Editorial Header */}
       <header className="border-b border-brass/50 pb-8">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">
-          05 // Photographic Archive
+          06 // Photographic Archive
         </p>
         <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <h1 className="font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-paper sm:text-5xl lg:text-6xl">
