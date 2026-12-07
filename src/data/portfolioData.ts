@@ -155,19 +155,6 @@ export const achievements: AchievementItem[] = [
       },
     ],
   },
-  {
-    title: 'Band Commander',
-    description: 'Led the school band as Band Commander at Nirjhor Cantonment Public School & College.',
-    year: '2018',
-    category: 'Cadet Leadership',
-    images: [
-      {
-        src: '/images/gallery/band-commander.jpg',
-        alt: 'Band Commander at Nirjhor Cantonment Public School & College',
-        caption: 'Commanding the school band during parade formation at NCPSC',
-      },
-    ],
-  },
 ]
 
 export const gallery: {

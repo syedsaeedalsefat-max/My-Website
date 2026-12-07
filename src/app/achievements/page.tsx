@@ -39,7 +39,7 @@ export default function AchievementsPage() {
             Martial Art
           </h1>
           <p className="max-w-sm text-sm leading-relaxed text-paper/65">
-            National martial art distinction, championship honours, and cadet leadership.
+            National martial art distinction and Taekwondo championship honours.
           </p>
         </div>
       </header>
