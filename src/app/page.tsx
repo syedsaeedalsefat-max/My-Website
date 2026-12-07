@@ -140,7 +140,7 @@ export default function HomePage() {
 
           <div>
             {theme === 'maritime' ? (
-              <span className="misc-logo-badge inline-flex items-center border-2 border-brass bg-white px-3 py-1.5 sm:px-3.5 sm:py-2">
+              <span className="misc-logo-badge inline-flex items-center border-2 border-brass bg-[#E6ECF3] px-3 py-1.5 sm:px-3.5 sm:py-2">
                 <img
                   src={profile.logos[theme].src}
                   alt={profile.logos[theme].alt}
