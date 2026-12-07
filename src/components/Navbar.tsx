@@ -38,7 +38,7 @@ export default function Navbar() {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-stretch">
         {/* Left Masthead Cell — aligned cleanly to layout left edge */}
         <div
-          className={`col-span-6 flex min-h-[76px] items-center justify-between px-5 py-3 sm:min-h-[96px] sm:py-3.5 lg:col-span-3 lg:px-8 ${
+          className={`col-span-6 flex min-h-[70px] items-center justify-between px-5 py-2.5 sm:min-h-[84px] sm:py-3 lg:col-span-3 lg:px-8 ${
             isHome ? '' : 'lg:border-r lg:border-[var(--border)]'
           }`}
         >
@@ -51,7 +51,7 @@ export default function Navbar() {
             <img
               src="/images/signature.png"
               alt={profile.name}
-              className="h-9 w-auto shrink-0 -rotate-[35deg] object-contain transition-opacity duration-200 group-hover:opacity-80 sm:h-[52px]"
+              className="h-9 w-auto shrink-0 -rotate-[20deg] object-contain transition-opacity duration-200 group-hover:opacity-80 sm:h-[52px]"
             />
           </Link>
         </div>
