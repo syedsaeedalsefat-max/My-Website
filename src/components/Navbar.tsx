@@ -53,7 +53,7 @@ export default function Navbar() {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 items-stretch">
         {/* Left Masthead Cell — aligned cleanly to layout left edge */}
         <div
-          className={`col-span-5 flex min-h-[64px] items-center justify-between px-3 py-2 sm:col-span-6 sm:min-h-[84px] sm:px-5 sm:py-2 lg:col-span-3 lg:px-6 xl:px-8 ${
+          className={`col-span-5 flex min-h-[64px] items-center justify-between px-4 py-2 sm:col-span-6 sm:min-h-[84px] sm:px-5 sm:py-3 lg:col-span-3 lg:px-8 ${
             isHome ? '' : 'lg:border-r lg:border-[var(--border)]'
           }`}
         >
@@ -61,12 +61,12 @@ export default function Navbar() {
             to="/"
             onClick={() => setMobileOpen(false)}
             aria-label={`${profile.name} — Home`}
-            className="group ml-1 inline-flex items-center focus-visible:outline-brass sm:ml-2"
+            className="group ml-1 inline-flex items-center focus-visible:outline-brass sm:ml-4"
           >
             <img
               src="/images/signature.png"
               alt={profile.name}
-              className="h-9 w-[114px] shrink-0 -rotate-[15deg] object-fill transition-opacity duration-200 group-hover:opacity-80 sm:h-[54px] sm:w-[176px] xl:h-[58px] xl:w-[196px]"
+              className="h-10 w-auto shrink-0 -rotate-[15deg] object-contain transition-opacity duration-200 group-hover:opacity-80 sm:h-[64px]"
             />
           </Link>
         </div>
