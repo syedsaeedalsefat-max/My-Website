@@ -13,6 +13,7 @@ const ASPECT_BY_SRC: Record<string, string> = {
   '/images/gallery/semester-end.jpg': 'aspect-video',
   '/images/gallery/hsc-farewell.jpg': 'aspect-[4/3]',
   '/images/gallery/band-commander.jpg': 'aspect-video',
+  '/images/gallery/house-flag-holder.jpg': 'aspect-video',
 }
 
 /** Curated broken, asymmetrical editorial grid slots matching each mode cleanly. */
@@ -28,7 +29,6 @@ function getMasonrySlot(
   const aspectClass = ASPECT_BY_SRC[src] ?? 'aspect-[4/3]'
 
   if (total <= 2) {
-    // Cyber mode: balanced asymmetric two-plate spread
     return index === 0
       ? {
           colClass: 'md:col-span-7',
@@ -40,6 +40,37 @@ function getMasonrySlot(
           aspectClass,
           plateLabel: 'Formation Offset',
         }
+  }
+
+  if (total === 3) {
+    // Cyber mode: two upper spreads + panoramic closing plate
+    if (index === 0) {
+      return {
+        colClass: 'md:col-span-6',
+        aspectClass,
+        plateLabel: 'Cohort Archive',
+      }
+    }
+    if (index === 1) {
+      return {
+        colClass: 'md:col-span-6 md:mt-14',
+        aspectClass,
+        plateLabel: 'Cadet Leadership',
+      }
+    }
+    return {
+      colClass: 'md:col-span-12',
+      aspectClass,
+      plateLabel: 'Annual Parade · 2019',
+    }
+  }
+
+  if (total === 6 && index === 5) {
+    return {
+      colClass: 'md:col-span-12',
+      aspectClass,
+      plateLabel: 'Annual Parade · 2019',
+    }
   }
 
   switch (index % 5) {

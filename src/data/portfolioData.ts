@@ -205,6 +205,11 @@ export const gallery: {
     title: 'Band Commander',
     caption: 'Led the school band as Band Commander at Nirjhor Cantonment Public School & College.',
   },
+  {
+    src: '/images/gallery/house-flag-holder.jpg',
+    title: 'House Flag Holder',
+    caption: 'Serving as House Flag Holder in the 2019 Annual Sports Parade.',
+  },
 ]
 
 export const extraCurricular: { title: string; description: string }[] = []
