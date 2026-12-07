@@ -43,8 +43,8 @@ export default function Layout({ children }: LayoutProps) {
       {/* Preserved full-viewport dynamic canvas (Maritime Video / Cyber Code Engine) */}
       <BackgroundFX />
 
-      {/* Semi-transparent black overlay (90-95%) directly above background video */}
-      <div className="bg-video-overlay" aria-hidden="true" />
+      {/* Mild darkening overlay above video in Merchant Navy mode only; Cyber mode stays unaltered */}
+      {theme === 'maritime' && <div className="bg-video-overlay" aria-hidden="true" />}
 
       {/* Atmospheric scrim: directional-only on Home so video remains vivid; gentle veil on subpages */}
       <div

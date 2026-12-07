@@ -277,7 +277,7 @@ html[data-device='mobile'] .film-grain {
   }
 }
 
-/* ─── Dedicated Semi-Transparent Black Overlay Above Background Video ─── */
+/* ─── Mild Semi-Transparent Darkening Overlay (Merchant Navy Mode Only) ─── */
 .bg-video-overlay {
   position: fixed;
   inset: 0;
@@ -285,17 +285,21 @@ html[data-device='mobile'] .film-grain {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.92) 48%,
-    rgba(0, 0, 0, 0.90) 100%
+    rgba(0, 0, 0, 0.38) 0%,
+    rgba(0, 0, 0, 0.28) 48%,
+    rgba(0, 0, 0, 0.22) 100%
   );
 }
 
 html[data-orientation='portrait'] .bg-video-overlay {
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.90) 0%,
-    rgba(0, 0, 0, 0.92) 44%,
-    rgba(0, 0, 0, 0.95) 100%
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.30) 44%,
+    rgba(0, 0, 0, 0.40) 100%
   );
+}
+
+html[data-theme='cyber'] .bg-video-overlay {
+  display: none;
 }
