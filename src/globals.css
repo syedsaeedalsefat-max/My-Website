@@ -276,3 +276,26 @@ html[data-device='mobile'] .film-grain {
     opacity: 0;
   }
 }
+
+/* ─── Dedicated Semi-Transparent Black Overlay Above Background Video ─── */
+.bg-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.92) 48%,
+    rgba(0, 0, 0, 0.90) 100%
+  );
+}
+
+html[data-orientation='portrait'] .bg-video-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.90) 0%,
+    rgba(0, 0, 0, 0.92) 44%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+}
